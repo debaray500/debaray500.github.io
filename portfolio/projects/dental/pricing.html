@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricing | BrightSmile Dental</title><meta name="description" content="A calm clinic website with treatments, prices and appointment booking.">
+<style>:root{--c1:#083344;--c2:#06b6d4}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;line-height:1.65}
+a{text-decoration:none;color:inherit}.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.topbar{background:#0f172a;color:#fff;font-size:.85rem;padding:8px 0;text-align:center}
+nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-bottom:1px solid rgba(148,163,184,.3);color:#0f172a}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:13px;padding-bottom:13px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:1.18rem}.menu{display:flex;gap:6px;flex-wrap:wrap}
+.menu a{padding:8px 13px;border-radius:999px;font-weight:700;font-size:.92rem}
+.menu a:hover{background:rgba(124,58,237,.12)}.menu a.on{background:var(--c2);color:#fff}
+.hire{background:linear-gradient(90deg,var(--c1),var(--c2));color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;font-size:.9rem}
+.hero{background:linear-gradient(130deg,var(--c1),var(--c2));color:#fff;padding:78px 0 66px;text-align:center;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 16% 18%,rgba(255,255,255,.34),transparent 18%),radial-gradient(circle at 86% 82%,rgba(0,0,0,.24),transparent 24%),repeating-linear-gradient(115deg,rgba(255,255,255,.06) 0 2px,transparent 2px 26px)}
+.hero .wrap{position:relative;z-index:2}.hero .icon{font-size:3.8rem}.hero h1{font-size:clamp(2.1rem,5.6vw,3.4rem);line-height:1.12;margin:12px 0}
+.hero p{max-width:660px;margin:0 auto 26px;opacity:.94;font-size:1.1rem}
+.btn{display:inline-block;background:#fff;color:var(--c1);font-weight:800;padding:14px 28px;border-radius:999px;margin:4px}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.75)}
+section{padding:60px 0}h2{font-size:2rem;text-align:center;margin-bottom:8px}.sub{text-align:center;color:#64748b;margin-bottom:34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:20px}
+.card,.tile{background:#fff;border-radius:20px;padding:26px;box-shadow:0 14px 36px rgba(15,23,42,.10)}
+.card .price{font-size:1.45rem;font-weight:900;color:var(--c2)}.card p{color:#64748b}
+.add{display:inline-block;margin-top:15px;background:var(--c2);color:#fff;border:0;padding:10px 20px;border-radius:999px;font-weight:700;cursor:pointer}
+.tile{min-height:230px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.tile:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(125deg,rgba(255,255,255,.10) 0 2px,transparent 2px 24px),radial-gradient(circle at 84% 10%,rgba(255,255,255,.4),transparent 25%)}
+.tile .ic{position:absolute;top:22px;left:22px;font-size:3.6rem}.tile h3,.tile p{position:relative;z-index:2}.tile p{color:rgba(255,255,255,.88)}
+.panel{background:#fff;border-radius:24px;padding:32px;box-shadow:0 18px 44px rgba(15,23,42,.12);max-width:700px;margin:0 auto}
+label{font-weight:700;font-size:.92rem;display:block;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:13px 15px;border:2px solid #e2e8f0;border-radius:12px;font-size:1rem;font-family:inherit;color:#0f172a;background:#fff}
+.big{width:100%;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border:0;padding:15px;border-radius:12px;font-weight:800;font-size:1.05rem;cursor:pointer;margin-top:20px}
+.msg{margin-top:16px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:14px;border-radius:12px;display:none}
+details{background:rgba(148,163,184,.12);border-radius:14px;padding:17px 21px;margin-bottom:11px;max-width:780px;margin-left:auto;margin-right:auto}
+summary{font-weight:800;cursor:pointer}
+footer{background:#0b1026;color:#cbd5e1;padding:48px 0 30px}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:26px}
+footer a{display:block;margin:7px 0;color:#a5b4fc}footer a:hover{color:#fff}
+.sticky-cta{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:70;background:linear-gradient(90deg,var(--c1),var(--c2));color:#fff;font-weight:900;padding:14px 30px;border-radius:999px;box-shadow:0 18px 40px rgba(0,0,0,.35);white-space:nowrap}
+@media(max-width:640px){.menu a{padding:7px 9px;font-size:.85rem}.hero{padding:56px 0 48px}section{padding:44px 0}}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(160deg,#020617,#111827 60%,#1e1b4b);color:#e2e8f0}.card,.tile,.panel{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.16)!important;backdrop-filter:blur(14px);color:#e2e8f0}.card p,.sub{color:#a5b4fc!important}section{background:transparent!important}</style></head><body>
+<div class="topbar">🦷 BrightSmile Dental · Open today · Demo mega-website built by Deba Ray · <a href="https://www.fiverr.com/debawebdev" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:800">Hire the developer</a></div>
+<nav><div class="wrap"><a class="logo" href="index.html">🦷 BrightSmile Dental</a><div class="menu"><a class="" href="index.html">Home</a><a class="" href="services.html">Services</a><a class="" href="gallery.html">Gallery</a><a class="on" href="pricing.html">Pricing</a><a class="" href="about.html">About</a><a class="" href="contact.html">Contact</a></div><a class="hire" href="contact.html">Book / Order</a></div></nav>
+<header class="hero"><div class="wrap"><div class="icon">🦷</div><h1>Pricing</h1><p>Clear prices before you book — the trust trick every high-traffic website uses.</p><a class="btn" href="contact.html">Book now</a><a class="btn ghost" href="services.html">Compare services</a></div></header><section><div class="wrap"><h2>Simple, honest pricing</h2><p class="sub">No hidden fees. Ever.</p><div class="grid"><div class="card" style="text-align:center"><h3>Essential</h3><p>Best for first-time customers</p><div class="price" style="font-size:2.2rem;margin:14px 0">$45</div><p><b>Check-up & Clean</b><br>Exam + polish</p><p style="margin-top:12px">✓ Priority booking<br>✓ Free consultation<br>✓ Satisfaction promise</p><a class="add" href="contact.html">Choose Essential →</a></div><div class="card" style="text-align:center"><h3>Most Popular ⭐</h3><p>Our best value bundle</p><div class="price" style="font-size:2.2rem;margin:14px 0">$149</div><p><b>Teeth Whitening</b><br>One session</p><p style="margin-top:12px">✓ Priority booking<br>✓ Free consultation<br>✓ Satisfaction promise</p><a class="add" href="contact.html">Choose Most →</a></div><div class="card" style="text-align:center"><h3>Premium</h3><p>The full luxury experience</p><div class="price" style="font-size:2.2rem;margin:14px 0">$899</div><p><b>Implant</b><br>Titanium, warranty</p><p style="margin-top:12px">✓ Priority booking<br>✓ Free consultation<br>✓ Satisfaction promise</p><a class="add" href="contact.html">Choose Premium →</a></div></div></div></section>
+<footer><div class="wrap"><div class="cols">
+<div><h3>🦷 BrightSmile Dental</h3><p style="color:#94a3b8;margin-top:8px">A calm clinic website with treatments, prices and appointment booking.</p></div>
+<div><h3>Pages</h3><a href="index.html">Home</a><a href="services.html">Services</a><a href="gallery.html">Gallery</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+<div><h3>Visit</h3><a href="contact.html">📍 12 Demo Street, Your City</a><a href="contact.html">🕐 Open daily 9am – 10pm</a><a href="contact.html">✉️ hello@example.com</a></div>
+<div><h3>Built by</h3><a href="https://www.fiverr.com/debawebdev" target="_blank" rel="noopener">Deba Ray on Fiverr</a><a href="../../index.html">30-project portfolio</a><a href="https://debaray500.github.io/iampdf/" target="_blank" rel="noopener">I AM PDF — 351 tools</a></div>
+</div><p style="text-align:center;color:#64748b;margin-top:34px">© BrightSmile Dental · Demo website — every page, button and form works. Want one like this? Hire Deba.</p></div></footer>
+<a class="sticky-cta" href="contact.html">Book / Order →</a>
+</body></html>
