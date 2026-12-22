@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumière Salon &amp; Spa — Demo by Deba Ray</title><meta name="description" content="A salon site with services, stylist profiles and appointment booking.">
+<style>:root{--c1:#2e1065;--c2:#9333ea}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:#0f172a;background:#f8fafc;line-height:1.6}
+a{text-decoration:none;color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
+.logo{font-weight:800;font-size:1.25rem}.hire{background:var(--c2);color:#fff;padding:9px 18px;border-radius:999px;font-weight:700;font-size:.92rem}
+.hero{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;padding:84px 0 72px;text-align:center;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;width:520px;height:520px;border-radius:50%;background:rgba(255,255,255,.12);top:-260px;right:-140px}
+.hero .icon{font-size:4rem}.hero h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.12;margin:14px 0}
+.hero p{font-size:1.15rem;opacity:.92;max-width:640px;margin:0 auto 28px}
+.btn{display:inline-block;background:#fff;color:var(--c1);font-weight:800;padding:14px 30px;border-radius:999px;margin:4px;transition:.2s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+section{padding:64px 0}h2{font-size:2rem;text-align:center;margin-bottom:8px}.sub{text-align:center;color:#64748b;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#fff;border-radius:18px;padding:26px;box-shadow:0 6px 24px rgba(15,23,42,.07);transition:.2s}
+.card:hover{transform:translateY(-4px)}.card .price{font-size:1.5rem;font-weight:800;color:var(--c2)}
+.card h3{margin:6px 0}.card p{color:#64748b;font-size:.95rem}
+.add{margin-top:16px;background:var(--c2);color:#fff;border:0;padding:10px 20px;border-radius:999px;font-weight:700;cursor:pointer}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.feat div{background:#fff;border-radius:14px;padding:20px;font-weight:600;box-shadow:0 4px 16px rgba(15,23,42,.05)}
+.feat span{color:var(--c2);margin-right:8px}
+.panel{background:#fff;border-radius:20px;padding:32px;box-shadow:0 8px 30px rgba(15,23,42,.08);max-width:680px;margin:0 auto}
+label{font-weight:600;font-size:.92rem;display:block;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:13px 15px;border:2px solid #e2e8f0;border-radius:12px;font-size:1rem;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--c2)}
+.big{width:100%;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border:0;padding:15px;border-radius:12px;font-size:1.05rem;font-weight:800;cursor:pointer;margin-top:20px}
+.msg{margin-top:16px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:14px;border-radius:12px;display:none}
+.filters{text-align:center;margin-bottom:28px}.filters button{border:2px solid var(--c2);background:#fff;color:var(--c2);padding:8px 18px;border-radius:999px;font-weight:700;cursor:pointer;margin:3px}
+.filters button.on{background:var(--c2);color:#fff}
+footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:36px 20px}
+footer a{color:#fff;font-weight:700;text-decoration:underline}
+@media(max-width:640px){.hero{padding:56px 0 48px}section{padding:44px 0}}
+</style></head><body><nav><div class="wrap"><a class="logo" href="#">Lumière Salon & Spa</a><a class="hire" href="https://www.fiverr.com/debawebdev" target="_blank" rel="noopener">Hire the developer</a></div></nav>
+    <header class="hero"><div class="wrap"><div class="icon">💇</div><h1>Look good. Feel unstoppable.</h1><p>A salon site with services, stylist profiles and appointment booking.</p>
+    <a class="btn" href="#items">Explore</a><a class="btn ghost" href="https://www.fiverr.com/debawebdev" target="_blank" rel="noopener">Hire Deba on Fiverr</a></div></header>
+    <section><div class="wrap"><h2>Why people love us</h2><p class="sub">Everything a modern business website needs</p><div class="feat"><div><span>✓</span>Service price list</div><div><span>✓</span>Online appointment form</div><div><span>✓</span>Stylist profiles</div><div><span>✓</span>Gift cards</div></div></div></section>
+    <section id="items" style="background:#fff"><div class="wrap"><h2>Our offers</h2><p class="sub">Transparent prices, no surprises</p><div class="grid"><div class="card" data-cat="popular"><div class="price">$35</div><h3>Haircut & Style</h3><p>Consult + finish</p><button class="add" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Choose</button></div><div class="card" data-cat="new"><div class="price">$95</div><h3>Balayage Colour</h3><p>Toner included</p><button class="add" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Choose</button></div><div class="card" data-cat="premium"><div class="price">$60</div><h3>Spa Facial</h3><p>60 minutes</p><button class="add" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Choose</button></div><div class="card" data-cat="popular"><div class="price">$180</div><h3>Bridal Package</h3><p>Hair + makeup</p><button class="add" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Choose</button></div></div></div></section>
+    <section id="book" style="background:#eef2ff"><div class="wrap"><div class="panel"><h2>Get started</h2>
+        <form onsubmit="book(event)"><label>Your name</label><input required placeholder="Full name">
+        <label>Email or phone</label><input required placeholder="you@example.com">
+        <label>Preferred date</label><input type="date">
+        <label>Message</label><textarea rows="3" placeholder="Tell us what you need..."></textarea>
+        <button class="big" type="submit">Send request →</button><div class="msg" id="msg"></div></form></div></div></section>
+<footer>Demo project built by <b>Deba Ray</b> · Want a website like this? <a href="https://www.fiverr.com/debawebdev" target="_blank" rel="noopener">Hire me on Fiverr</a> · <a href="../../index.html">← All 30 projects</a></footer>
+<script>function book(e){e.preventDefault();let m=document.getElementById('msg');m.style.display='block';m.textContent='✅ Thank you! Your request is received. We will confirm shortly.';e.target.reset()}</script></body></html>
