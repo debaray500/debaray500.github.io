@@ -1,0 +1,10 @@
+/* unique design: charity */
+body{font-family:'Trebuchet MS',sans-serif!important}
+.hero{text-align:center!important;background-image:linear-gradient(170deg,rgba(2,6,23,.72),rgba(2,6,23,.28)),var(--bgimg)!important}
+.hero p{margin-left:auto!important;margin-right:auto!important}
+.hero h1,h2{}
+.card,.tile,.panel,.adv-tile,.bento article,details{border-radius:30px!important}
+.btn,.add,.hire,.sticky-cta,.menu a{border-radius:999px!important}
+nav,#mega-nav{background:rgba(255,255,255,.96)!important;color:#0f172a!important}}
+.hero .icon,.ic,.big-ic{display:none!important}
+.room:before,.room:after{content:''!important}

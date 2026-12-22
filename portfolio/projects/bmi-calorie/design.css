@@ -1,0 +1,10 @@
+/* unique design: bmi-calorie */
+body{font-family:Verdana,sans-serif!important}
+.hero{text-align:right!important;background-image:linear-gradient(240deg,rgba(2,6,23,.72),rgba(2,6,23,.28)),var(--bgimg)!important}
+.hero p{margin-left:auto!important;margin-right:0!important}
+.hero h1,h2{}
+.card,.tile,.panel,.adv-tile,.bento article,details{border-radius:26px!important}
+.btn,.add,.hire,.sticky-cta,.menu a{border-radius:999px!important}
+nav,#mega-nav{background:rgba(255,255,255,.96)!important;color:#0f172a!important}}
+.hero .icon,.ic,.big-ic{display:none!important}
+.room:before,.room:after{content:''!important}
