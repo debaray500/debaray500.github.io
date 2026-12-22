@@ -1,0 +1,10 @@
+/* unique design: photography */
+body{font-family:Helvetica,Arial,sans-serif!important}
+.hero{text-align:right!important;background-image:linear-gradient(280deg,rgba(2,6,23,.72),rgba(2,6,23,.28)),var(--bgimg)!important}
+.hero p{margin-left:auto!important;margin-right:0!important}
+.hero h1,h2{text-transform:uppercase;letter-spacing:.04em;}
+.card,.tile,.panel,.adv-tile,.bento article,details{border-radius:0px!important}
+.btn,.add,.hire,.sticky-cta,.menu a{border-radius:0px!important}
+nav,#mega-nav{background:#0b1026!important;color:#fff!important}.menu a{color:#e2e8f0}}
+.hero .icon,.ic,.big-ic{display:none!important}
+.room:before,.room:after{content:''!important}

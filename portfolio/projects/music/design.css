@@ -1,0 +1,10 @@
+/* unique design: music */
+body{font-family:'Segoe UI',sans-serif!important}
+.hero{text-align:center!important;background-image:linear-gradient(190deg,rgba(2,6,23,.72),rgba(2,6,23,.28)),var(--bgimg)!important}
+.hero p{margin-left:auto!important;margin-right:auto!important}
+.hero h1,h2{text-transform:uppercase;letter-spacing:.04em;}
+.card,.tile,.panel,.adv-tile,.bento article,details{border-radius:26px!important}
+.btn,.add,.hire,.sticky-cta,.menu a{border-radius:999px!important}
+nav,#mega-nav{background:#0b1026!important;color:#fff!important}.menu a{color:#e2e8f0}}
+.hero .icon,.ic,.big-ic{display:none!important}
+.room:before,.room:after{content:''!important}
