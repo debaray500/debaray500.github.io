@@ -1,0 +1,10 @@
+/* unique design: saas */
+body{font-family:Inter,'Segoe UI',sans-serif!important}
+.hero{text-align:left!important;background-image:linear-gradient(115deg,rgba(2,6,23,.72),rgba(2,6,23,.28)),var(--bgimg)!important}
+.hero p{margin-left:0!important;margin-right:auto!important}
+.hero h1,h2{}
+.card,.tile,.panel,.adv-tile,.bento article,details{border-radius:14px!important}
+.btn,.add,.hire,.sticky-cta,.menu a{border-radius:14px!important}
+nav,#mega-nav{background:#0b1026!important;color:#fff!important}.menu a{color:#e2e8f0}}
+.hero .icon,.ic,.big-ic{display:none!important}
+.room:before,.room:after{content:''!important}
