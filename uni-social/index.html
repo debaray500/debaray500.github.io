@@ -249,9 +249,82 @@ h1,h2,h3{font-family:Sora,sans-serif;margin:0}
   .tag{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- Working prototype: auth / forms / modal ---------- */
+.auth{position:fixed;inset:0;z-index:200;display:none;place-items:center;padding:18px;overflow:auto;
+ background:radial-gradient(900px 520px at 85% -10%,rgba(255,77,126,.5),transparent 60%),radial-gradient(800px 500px at -10% 110%,rgba(0,184,169,.45),transparent 55%),linear-gradient(135deg,#2a149e,#5b3df5 55%,#8b2fe0)}
+.auth.show{display:grid}
+.auth-card{width:min(980px,100%);display:grid;grid-template-columns:1.15fr .85fr;overflow:hidden;border-radius:28px;background:var(--card);box-shadow:0 34px 90px rgba(10,5,50,.45)}
+.auth-hero{padding:42px;color:#fff;background:linear-gradient(150deg,rgba(20,10,80,.25),rgba(255,77,126,.35));display:flex;flex-direction:column;justify-content:center;min-height:560px}
+.auth-hero h1{font-size:clamp(34px,5vw,54px);line-height:1.02;letter-spacing:-.03em}
+.auth-hero p{line-height:1.65;opacity:.94;max-width:32em}
+.auth-points{display:grid;gap:10px;margin-top:18px;font-weight:700;font-size:14px}
+.auth-points span{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:11px 14px}
+.auth-form{padding:34px}
+.auth-form h2{font-size:26px;margin-bottom:6px}.auth-form>p{color:var(--muted);line-height:1.55;font-size:14px}
+.auth-tabs{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px;margin:18px 0}
+.auth-tabs button{flex:1;border:0;background:none;border-radius:999px;padding:10px;font-weight:800;color:var(--muted)}
+.auth-tabs button.on{background:var(--brand);color:#fff}
+.field{display:grid;gap:6px;margin-bottom:13px;font-size:13px;font-weight:800}
+.field input,.field textarea,.field select{border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:12px 14px;outline:none;font-weight:500;min-height:46px;width:100%}
+.field textarea{min-height:84px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--brand)}
+.form-error{display:none;background:#fff1f3;color:#b42318;border:1px solid #ffc9d2;border-radius:13px;padding:11px 13px;font-size:13px;font-weight:700;margin-bottom:13px}
+[data-theme="dark"] .form-error{background:#3a1420;color:#ffb3c0;border-color:#6b2436}
+.form-error.show{display:block}
+.wide{width:100%;margin:4px 0 0;padding:14px}
+.demo-box{margin-top:16px;background:var(--card2);border:1px dashed var(--line);border-radius:16px;padding:14px;font-size:13px;line-height:1.55;color:var(--muted)}
+.demo-box button{margin-top:9px}
+.modal{position:fixed;inset:0;z-index:150;display:none;place-items:center;padding:16px;background:rgba(10,8,35,.55);backdrop-filter:blur(6px)}
+.modal.show{display:grid}
+.modal-card{width:min(520px,100%);max-height:92vh;overflow:auto;padding:26px;border-radius:24px}
+.modal-card h2{margin-bottom:16px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+.modal-actions .btn{margin:0}
+.create-card{padding:20px;margin-bottom:16px}
+.create-card h2{font-size:18px;margin-bottom:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.profile-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.profile-actions .btn{margin:0}
+.mini-actions{display:flex;gap:6px;margin-left:auto}
+.mini-actions button{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;color:var(--muted)}
+.person-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.person-actions .follow{margin:0}
+.logout-btn{color:var(--pink)!important}
+@media(max-width:760px){.auth-card{grid-template-columns:1fr}.auth-hero{min-height:0;padding:28px}.auth-points{display:none}.auth-form{padding:26px}.two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+
+<div class="auth" id="auth" role="dialog" aria-label="Sign in to UniConnect">
+ <div class="auth-card">
+  <section class="auth-hero">
+    <div class="logo" style="color:#fff;margin-bottom:22px"><span class="logo-mark">UC</span><span><b>Uni<span style="color:var(--accent)">Connect</span></b><small style="color:rgba(255,255,255,.75)">Campus social</small></span></div>
+    <h1>Your campus life, saved and ready.</h1>
+    <p>Create your account, build your profile, post to the feed, join groups and chat with classmates. Everything you do in this prototype is saved on this device and is still here after refresh.</p>
+    <div class="auth-points"><span>✓ Real sign up, login and logout</span><span>✓ Posts, likes, comments and follows that persist</span><span>✓ Groups, chat, search and notifications</span></div>
+  </section>
+  <section class="auth-form">
+    <h2 id="authTitle">Welcome back</h2>
+    <p id="authSub">Log in to continue to your campus feed.</p>
+    <div class="auth-tabs"><button type="button" id="tabLogin" class="on">Log in</button><button type="button" id="tabSignup">Sign up</button></div>
+    <div class="form-error" id="authError"></div>
+    <form id="loginForm">
+      <label class="field">Email<input id="loginEmail" type="email" required autocomplete="email" placeholder="you@university.edu"></label>
+      <label class="field">Password<input id="loginPass" type="password" required autocomplete="current-password" placeholder="Your password"></label>
+      <button class="btn wide" type="submit">Log in</button>
+    </form>
+    <form id="signupForm" hidden>
+      <label class="field">Full name<input id="suName" required autocomplete="name" placeholder="e.g. Uwakmfon Abia"></label>
+      <label class="field">Email<input id="suEmail" type="email" required autocomplete="email" placeholder="you@university.edu"></label>
+      <label class="field">Course / programme<input id="suCourse" required placeholder="e.g. BSc Computer Science · Year 2"></label>
+      <label class="field">Password<input id="suPass" type="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters"></label>
+      <button class="btn wide" type="submit">Create my account</button>
+    </form>
+    <div class="demo-box"><b>Try it instantly:</b> use the seeded demo account.<br>Email: <b>alex@uni.edu</b> · Password: <b>campus123</b><br><button type="button" class="btn ghost" id="demoLogin">Log in as Alex (demo)</button></div>
+  </section>
+ </div>
+</div>
 
 <header class="topbar"><div class="wrap topbar-in">
   <a class="logo" href="#" onclick="return go('feed')">
@@ -267,16 +340,14 @@ h1,h2,h3{font-family:Sora,sans-serif;margin:0}
   </button>
   <button class="icon-btn" id="bellBtn" aria-label="Notifications">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg>
-    <span class="badge" id="bellBadge">3</span>
+    <span class="badge" id="bellBadge" style="display:none">0</span>
   </button>
-  <div class="avatar av-a" title="Alex Morgan">AM</div>
+  <button class="avatar av-a" id="topAvatar" title="My profile" aria-label="My profile">AM</button>
 </div></header>
 
 <div class="card notif" id="notif" role="dialog" aria-label="Notifications">
   <h2>Notifications</h2>
-  <div class="notif-item"><div class="avatar av-b">SO</div><div><b>Sofia</b> liked your post about the library study session.<span>12 min ago</span></div></div>
-  <div class="notif-item"><div class="avatar av-c">JK</div><div><b>James</b> invited you to <b>CS Study Circle</b>.<span>1 hr ago</span></div></div>
-  <div class="notif-item"><div class="avatar av-d">PR</div><div><b>Priya</b> commented: “Count me in for Saturday!”<span>3 hrs ago</span></div></div>
+  <div id="notifList"></div>
 </div>
 
 <div class="wrap layout">
@@ -287,19 +358,20 @@ h1,h2,h3{font-family:Sora,sans-serif;margin:0}
       <button data-nav="feed" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3Z"/></svg>Feed</button>
       <button data-nav="groups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 5.2a3.5 3.5 0 0 1 0 5.9M17.8 15.3c2 .6 3.3 2.1 3.8 4.7"/></svg>Groups</button>
       <button data-nav="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c.9-4 4-6 8-6s7.1 2 8 6"/></svg>People</button>
-      <button data-nav="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg>Messages<span class="count">2</span></button>
+      <button data-nav="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg>Messages<span class="count" id="chatCount" style="display:none">0</span></button>
       <button data-nav="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="11" r="3"/><path d="M6.5 18c1-2.4 3-3.5 5.5-3.5S16.5 15.6 17.5 18"/></svg>My profile</button>
+      <button id="logoutBtn" class="logout-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Log out</button>
     </nav>
     <div class="card me-card">
-      <div class="avatar av-a">AM</div>
-      <h3>Alex Morgan</h3><p>BSc Computer Science · Year 2</p>
+      <div class="avatar av-a" id="meAvatar">AM</div>
+      <h3 id="meName">Alex Morgan</h3><p id="meCourse">BSc Computer Science · Year 2</p>
       <div class="me-stats">
-        <div><b>248</b><span>Friends</span></div>
-        <div><b>12</b><span>Groups</span></div>
-        <div><b>36</b><span>Posts</span></div>
+        <div><b id="meFriends">0</b><span>Connections</span></div>
+        <div><b id="meGroups">0</b><span>Groups</span></div>
+        <div><b id="mePosts">0</b><span>Posts</span></div>
       </div>
     </div>
-    <div class="card note"><b>Preview build.</b> “UniConnect” is a placeholder name — it can be renamed and recoloured to match your university, society or brand.</div>
+    <div class="card note"><b>Working prototype.</b> Your account, posts, groups, chats and notifications are saved on this device — refresh the page and everything is still here.</div>
   </aside>
 
   <!-- Centre -->
@@ -316,8 +388,8 @@ h1,h2,h3{font-family:Sora,sans-serif;margin:0}
 
       <form class="card composer" id="composer">
         <div class="composer-top">
-          <div class="avatar av-a">AM</div>
-          <textarea id="composerText" placeholder="Share something with your campus, Alex…" aria-label="Write a post"></textarea>
+          <div class="avatar av-a" id="composerAvatar">AM</div>
+          <textarea id="composerText" placeholder="Share something with your campus…" aria-label="Write a post"></textarea>
         </div>
         <div class="composer-row" id="composerCats">
           <button type="button" class="chip on" data-cat="General">General</button>
@@ -342,7 +414,12 @@ h1,h2,h3{font-family:Sora,sans-serif;margin:0}
 
     <!-- GROUPS -->
     <section class="view" id="view-groups">
-      <div class="view-head"><h1>Groups &amp; societies</h1><p>Study circles, sports teams, societies and course chats. Tap Join — you can leave any time.</p></div>
+      <div class="view-head"><h1>Groups &amp; societies</h1><p>Study circles, sports teams, societies and course chats. Join one, or create your own — it is saved instantly.</p></div>
+      <form class="card create-card" id="createGroupForm"><h2>Create a group</h2>
+        <div class="two"><label class="field">Group name<input id="groupName" required maxlength="60" placeholder="e.g. Final Year Project Team"></label>
+        <label class="field">Category<select id="groupCat"><option>Study</option><option>Society</option><option>Sport</option><option>Housing</option><option>General</option></select></label></div>
+        <label class="field">Description<textarea id="groupDesc" required maxlength="220" placeholder="What is this group for? Who should join?"></textarea></label>
+        <button class="btn" type="submit" style="margin:0">Create group</button></form>
       <div class="grid2" id="groups"></div>
     </section>
 
@@ -379,16 +456,17 @@ h1,h2,h3{font-family:Sora,sans-serif;margin:0}
       <div class="card profile-hero">
         <div class="profile-cover"></div>
         <div class="profile-main">
-          <div class="avatar av-a">AM</div>
-          <h1>Alex Morgan</h1>
-          <p>BSc Computer Science, Year 2 · Web dev society · Football on Sundays · Looking for a summer internship and a quiet flat near campus for next year.</p>
-          <div class="skills"><span>JavaScript</span><span>Python</span><span>UI design</span><span>Football</span><span>Photography</span></div>
+          <div class="avatar av-a" id="profileAvatar">AM</div>
+          <h1 id="profileName">Alex Morgan</h1>
+          <p id="profileBio"></p>
+          <div class="skills" id="profileSkills"></div>
           <div class="profile-stats">
-            <div><b>248</b><span>Friends</span></div>
-            <div><b>12</b><span>Groups</span></div>
-            <div><b id="myPostCount">36</b><span>Posts</span></div>
-            <div><b>1.2k</b><span>Followers</span></div>
+            <div><b id="profileFriends">0</b><span>Connections</span></div>
+            <div><b id="profileGroups">0</b><span>Groups</span></div>
+            <div><b id="myPostCount">0</b><span>Posts</span></div>
+            <div><b id="profileEmail">—</b><span>Account email</span></div>
           </div>
+          <div class="profile-actions"><button class="btn" id="editProfileBtn" type="button">Edit profile</button><button class="btn ghost" id="logoutBtn2" type="button">Log out</button></div>
         </div>
       </div>
       <div class="view-head"><h1 style="font-size:20px">Your recent posts</h1></div>
@@ -418,29 +496,192 @@ h1,h2,h3{font-family:Sora,sans-serif;margin:0}
   <button data-nav="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="11" r="3"/><path d="M6.5 18c1-2.4 3-3.5 5.5-3.5S16.5 15.6 17.5 18"/></svg>Profile</button>
 </nav>
 
+
+<div class="modal" id="editModal" role="dialog" aria-label="Edit profile">
+ <form class="card modal-card" id="editProfileForm"><h2>Edit your profile</h2>
+  <label class="field">Full name<input id="epName" required maxlength="60"></label>
+  <label class="field">Course / programme<input id="epCourse" required maxlength="90"></label>
+  <label class="field">Bio<textarea id="epBio" maxlength="280" placeholder="Tell campus who you are…"></textarea></label>
+  <label class="field">Interests / skills (comma separated)<input id="epSkills" maxlength="160" placeholder="JavaScript, Football, Photography"></label>
+  <div class="modal-actions"><button type="button" class="btn ghost" id="editCancel">Cancel</button><button type="submit" class="btn">Save profile</button></div>
+ </form>
+</div>
+<div class="modal" id="editPostModal" role="dialog" aria-label="Edit post">
+ <form class="card modal-card" id="editPostForm"><h2>Edit your post</h2>
+  <label class="field">Post<textarea id="editPostText" required maxlength="600"></textarea></label>
+  <div class="modal-actions"><button type="button" class="btn ghost" id="editPostCancel">Cancel</button><button type="submit" class="btn">Save post</button></div>
+ </form>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 "use strict";
 var $=function(s,c){return (c||document).querySelector(s)};
 var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function uid(p){return p+"_"+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function initials(n){return String(n||"?").trim().split(/\s+/).slice(0,2).map(function(w){return w[0]}).join("").toUpperCase()||"?"}
 var toastTimer;
-function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2800)}
 
-/* ---------- Theme ---------- */
-if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark");
+/* ================= Persistent database (localStorage) ================= */
+var DB_KEY="uniconnect_db_v1", THEME_KEY="uniconnect_theme";
+function seed(){
+  return {
+    users:[{id:"u_alex",name:"Alex Morgan",email:"alex@uni.edu",pass:"campus123",
+      course:"BSc Computer Science · Year 2",cls:"av-a",
+      bio:"BSc Computer Science, Year 2 · Web dev society · Football on Sundays · Looking for a summer internship and a quiet flat near campus for next year.",
+      skills:["JavaScript","Python","UI design","Football","Photography"]}],
+    session:null,
+    following:{u_alex:["Sofia Okafor","Priya Rao"]},
+    posts:[
+     {id:"p1",authorId:null,name:"Sofia Okafor",ini:"SO",cls:"av-b",meta:"Computer Science · 24 min ago",cat:"Study",
+      text:"Library level 3 is finally quiet again. Our algorithms revision group meets there at 6pm — past papers, whiteboard, and I am bringing snacks. Who is in?",
+      visual:{cls:"v1",k:"Study session",t:"Algorithms revision, tonight 6pm",s:"Main Library · Level 3 · Bring past papers"},
+      likes:128,likedBy:[],savedBy:[],
+      comments:[{uid:null,n:"James Kim",i:"JK",c:"av-c",t:"Count me in. I will bring the 2024 paper."},{uid:null,n:"Priya Rao",i:"PR",c:"av-d",t:"Saving us a table near the window!"}]},
+     {id:"p2",authorId:null,name:"Campus Events",ini:"CE",cls:"av-d",meta:"Official society page · 1 hr ago",cat:"Event",
+      text:"Freshers Fair is back this Saturday. 120+ societies, free tote bags for the first 500 students, and the food trucks return to the main quad.",
+      visual:{cls:"v2",k:"Saturday · Main Quad",t:"Freshers Fair 2026",s:"10am–4pm · 120+ societies · Free entry"},
+      likes:842,likedBy:[],savedBy:["u_alex"],
+      comments:[{uid:null,n:"Maya Lee",i:"ML",c:"av-f",t:"The robotics society demo last year was unreal."}]},
+     {id:"p3",authorId:null,name:"Daniel Adeyemi",ini:"DA",cls:"av-e",meta:"Engineering · 2 hrs ago",cat:"Housing",
+      text:"One room free in our 4-bed flat from January — 8 minutes from campus, big kitchen, £520/month bills included. Friendly house, quiet on weeknights. Message me for photos.",
+      visual:null,likes:64,likedBy:[],savedBy:[],
+      comments:[{uid:"u_alex",n:"Alex Morgan",i:"AM",c:"av-a",t:"Is parking included? Asking for my bike."}]},
+     {id:"p4",authorId:null,name:"Priya Rao",ini:"PR",cls:"av-d",meta:"Data Science · 4 hrs ago",cat:"Study",
+      text:"Made a shared notes doc for the statistics midterm — formulas, worked examples and the mistakes everyone keeps making. Link in the CS Study Circle group. Add your own notes!",
+      visual:{cls:"v3",k:"Shared notes",t:"Statistics midterm, made simple",s:"Formulas · Worked examples · Common traps"},
+      likes:231,likedBy:["u_alex"],savedBy:[],comments:[]},
+     {id:"p5",authorId:null,name:"Maya Lee",ini:"ML",cls:"av-f",meta:"Design Society · 6 hrs ago",cat:"Event",
+      text:"Portfolio night next Thursday: bring one project, get honest feedback from final-years and two guest designers from local studios. Pizza provided, egos optional.",
+      visual:{cls:"v4",k:"Next Thursday · Studio B",t:"Design Portfolio Night",s:"6:30pm · Guest reviewers · Pizza included"},
+      likes:197,likedBy:[],savedBy:[],
+      comments:[{uid:null,n:"Sofia Okafor",i:"SO",c:"av-b",t:"Bringing my app redesign — be kind!"}]},
+     {id:"p6",authorId:null,name:"James Kim",ini:"JK",cls:"av-c",meta:"Computer Science · Yesterday",cat:"General",
+      text:"Lost & found win: whoever left the blue umbrella in Lecture Hall 2, it is now at the front desk with your name on it. Campus looking out for campus.",
+      visual:null,likes:356,likedBy:[],savedBy:[],comments:[]}
+    ],
+    people:[
+     {n:"Sofia Okafor",i:"SO",c:"av-b",r:"Computer Science · Year 2",bio:"Algorithms, hackathons and very strong coffee.",skills:["Python","Hackathons","Chess"]},
+     {n:"James Kim",i:"JK",c:"av-c",r:"Computer Science · Year 3",bio:"Final-year mentor. Happy to review CVs and code.",skills:["React","Mentoring","Football"]},
+     {n:"Priya Rao",i:"PR",c:"av-d",r:"Data Science · Year 2",bio:"Turning messy data into clear stories.",skills:["Statistics","SQL","Photography"]},
+     {n:"Daniel Adeyemi",i:"DA",c:"av-e",r:"Engineering · Year 1",bio:"Robotics society. Building a line-following robot.",skills:["Robotics","CAD","Basketball"]},
+     {n:"Maya Lee",i:"ML",c:"av-f",r:"Graphic Design · Year 2",bio:"Brand design and poster obsessive.",skills:["Branding","Illustration","Film"]},
+     {n:"Liam Carter",i:"LC",c:"av-g",r:"Business · Year 3",bio:"Running the student startup society this year.",skills:["Marketing","Startups","Tennis"]}
+    ],
+    groups:[
+     {id:"g1",n:"CS Study Circle",cls:"v3",cat:"Study",d:"Weekly revision sessions, shared notes and past-paper marathons for every CS module.",members:3248,joinedBy:["u_alex"]},
+     {id:"g2",n:"Freshers 2026",cls:"v2",cat:"General",d:"Meet your year group before term starts — flatmates, course mates and first-week plans.",members:5910,joinedBy:[]},
+     {id:"g3",n:"Campus Housing & Flats",cls:"v1",cat:"Housing",d:"Rooms, flatshares and sublets near campus. Verified student listings only.",members:8104,joinedBy:[]},
+     {id:"g4",n:"Design Society",cls:"v4",cat:"Society",d:"Portfolio nights, studio visits and a very active poster wall.",members:1472,joinedBy:[]},
+     {id:"g5",n:"Football Sundays",cls:"v1",cat:"Sport",d:"Casual 7-a-side every Sunday on the north pitch. All levels welcome.",members:986,joinedBy:["u_alex"]},
+     {id:"g6",n:"Hackathon Team Finder",cls:"v3",cat:"Study",d:"Find teammates, share ideas and prep for the spring hackathon.",members:2305,joinedBy:[]}
+    ],
+    convos:[
+     {id:"c1",n:"Sofia Okafor",i:"SO",c:"av-b",when:"2m",online:true,msgs:[
+       {from:"them",t:"Hey! Are you coming to the algorithms session tonight?",when:"6:02 PM"},
+       {from:"me",t:"Yes — bringing my laptop and the past papers.",when:"6:04 PM"},
+       {from:"them",t:"Perfect. I saved us the table by the window.",when:"6:05 PM"}]},
+     {id:"c2",n:"CS Study Circle",i:"CS",c:"av-c",when:"1h",online:true,msgs:[
+       {from:"them",t:"James: notes doc updated with week 9 examples",when:"5:10 PM"},
+       {from:"them",t:"Priya: thank you! The graphs section finally makes sense",when:"5:14 PM"}]},
+     {id:"c3",n:"Daniel Adeyemi",i:"DA",c:"av-e",when:"3h",online:false,msgs:[
+       {from:"them",t:"Sent you the flat photos — kitchen is bigger than it looks.",when:"3:22 PM"},
+       {from:"me",t:"Looks great. Can I view it Saturday morning?",when:"3:30 PM"}]},
+     {id:"c4",n:"Maya Lee",i:"ML",c:"av-f",when:"Tue",online:false,msgs:[
+       {from:"them",t:"Your portfolio piece would be perfect for Thursday night.",when:"Tue"}]}
+    ],
+    notifs:[
+     {id:"n1",uid:"u_alex",i:"SO",c:"av-b",html:"<b>Sofia</b> liked your post about the library study session.",when:"12 min ago",read:false},
+     {id:"n2",uid:"u_alex",i:"JK",c:"av-c",html:"<b>James</b> invited you to <b>CS Study Circle</b>.",when:"1 hr ago",read:false},
+     {id:"n3",uid:"u_alex",i:"PR",c:"av-d",html:"<b>Priya</b> commented: “Count me in for Saturday!”",when:"3 hrs ago",read:false}
+    ]
+  };
+}
+var db;
+try{ db=JSON.parse(localStorage.getItem(DB_KEY)||"null"); }catch(e){ db=null; }
+if(!db||!db.users||!db.posts){ db=seed(); save(); }
+function save(){ try{ localStorage.setItem(DB_KEY,JSON.stringify(db)); }catch(e){} }
+function me(){ return db.users.filter(function(u){return u.id===db.session})[0]||null; }
+function notify(html,i,c){
+  var u=me(); if(!u)return;
+  db.notifs.unshift({id:uid("n"),uid:u.id,i:i||"UC",c:c||"av-a",html:html,when:"Just now",read:false});
+  save(); renderNotifs();
+}
+
+/* ================= Theme (persisted) ================= */
+var savedTheme=null; try{savedTheme=localStorage.getItem(THEME_KEY)}catch(e){}
+if(savedTheme)document.documentElement.setAttribute("data-theme",savedTheme);
+else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark");
 $("#themeBtn").addEventListener("click",function(){
   var d=document.documentElement.getAttribute("data-theme")==="dark";
-  document.documentElement.setAttribute("data-theme",d?"light":"dark");
+  var next=d?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  try{localStorage.setItem(THEME_KEY,next)}catch(e){}
   toast(d?"Light mode on":"Dark mode on");
 });
 
-/* ---------- Notifications ---------- */
-$("#bellBtn").addEventListener("click",function(e){e.stopPropagation();$("#notif").classList.toggle("open");$("#bellBadge").style.display="none"});
-document.addEventListener("click",function(e){if(!e.target.closest("#notif"))$("#notif").classList.remove("open")});
+/* ================= Auth: sign up / login / logout ================= */
+var authMode="login";
+function setAuthMode(mode){
+  authMode=mode;
+  $("#tabLogin").classList.toggle("on",mode==="login");
+  $("#tabSignup").classList.toggle("on",mode==="signup");
+  $("#loginForm").hidden=mode!=="login";
+  $("#signupForm").hidden=mode!=="signup";
+  $("#authTitle").textContent=mode==="login"?"Welcome back":"Join UniConnect";
+  $("#authSub").textContent=mode==="login"?"Log in to continue to your campus feed.":"Create your free student account in under a minute.";
+  $("#authError").classList.remove("show");
+}
+$("#tabLogin").addEventListener("click",function(){setAuthMode("login")});
+$("#tabSignup").addEventListener("click",function(){setAuthMode("signup")});
+function authError(m){var e=$("#authError");e.textContent=m;e.classList.add("show")}
+function startSession(user,welcome){
+  db.session=user.id; save();
+  $("#auth").classList.remove("show");
+  renderAll(); go("feed");
+  toast(welcome||("Welcome back, "+user.name.split(" ")[0]+"!"));
+}
+$("#loginForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var email=$("#loginEmail").value.trim().toLowerCase(),pass=$("#loginPass").value;
+  var user=db.users.filter(function(u){return u.email.toLowerCase()===email})[0];
+  if(!user)return authError("No account found for that email. Sign up first — it takes a minute.");
+  if(user.pass!==pass)return authError("Incorrect password for that account. Please try again.");
+  startSession(user);
+});
+$("#demoLogin").addEventListener("click",function(){
+  var user=db.users.filter(function(u){return u.email==="alex@uni.edu"})[0];
+  if(user)startSession(user,"Logged in as Alex — everything you do is saved.");
+});
+$("#signupForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("#suName").value.trim(),email=$("#suEmail").value.trim().toLowerCase(),
+      course=$("#suCourse").value.trim(),pass=$("#suPass").value;
+  if(db.users.some(function(u){return u.email.toLowerCase()===email}))
+    return authError("That email already has an account. Log in instead.");
+  var classes=["av-a","av-b","av-c","av-d","av-e","av-f","av-g","av-h"];
+  var user={id:uid("u"),name:name,email:email,pass:pass,course:course,
+    cls:classes[db.users.length%classes.length],
+    bio:course+" · New on UniConnect — say hello!",skills:["New student"]};
+  db.users.push(user); db.following[user.id]=[]; db.session=user.id;
+  db.notifs.unshift({id:uid("n"),uid:user.id,i:"UC",c:"av-a",
+    html:"<b>Welcome to UniConnect, "+esc(name.split(" ")[0])+"!</b> Complete your profile, join a group and make your first post.",when:"Just now",read:false});
+  save(); $("#auth").classList.remove("show"); renderAll(); go("profile");
+  toast("Account created — welcome, "+name.split(" ")[0]+"!");
+});
+function logout(){
+  db.session=null; save();
+  $("#notif").classList.remove("open");
+  setAuthMode("login"); $("#auth").classList.add("show");
+  toast("Logged out. Your data is saved for next time.");
+}
+$("#logoutBtn").addEventListener("click",logout);
+$("#logoutBtn2").addEventListener("click",logout);
+$("#topAvatar").addEventListener("click",function(){go("profile")});
 
-/* ---------- Navigation ---------- */
+/* ================= Navigation ================= */
 function go(view){
   $$(".view").forEach(function(v){v.classList.toggle("on",v.id==="view-"+view)});
   $$("[data-nav]").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-nav")===view)});
@@ -449,96 +690,107 @@ function go(view){
 }
 $$("[data-nav]").forEach(function(b){b.addEventListener("click",function(){go(b.getAttribute("data-nav"))})});
 
-/* ---------- Data ---------- */
-var stories=[
-  {n:"You",i:"AM",c:"av-a"},{n:"Sofia",i:"SO",c:"av-b"},{n:"James",i:"JK",c:"av-c"},
-  {n:"Priya",i:"PR",c:"av-d"},{n:"Daniel",i:"DA",c:"av-e"},{n:"Maya",i:"ML",c:"av-f"}
-];
-$("#stories").innerHTML=stories.map(function(s){
-  return '<button class="story" data-story="'+s.n+'"><span class="ring"><span class="avatar '+s.c+'">'+s.i+'</span></span>'+s.n+'</button>';
-}).join("");
-$$("[data-story]").forEach(function(b){b.addEventListener("click",function(){toast(b.getAttribute("data-story")+"'s story — photos & videos open here in the full app")})});
+/* ================= Notifications (generated + persisted) ================= */
+function renderNotifs(){
+  var u=me(),list=u?db.notifs.filter(function(n){return n.uid===u.id}):[];
+  var unread=list.filter(function(n){return !n.read}).length;
+  var badge=$("#bellBadge");
+  badge.textContent=unread; badge.style.display=unread?"grid":"none";
+  $("#notifList").innerHTML=list.length?list.slice(0,12).map(function(n){
+    return '<div class="notif-item"><div class="avatar '+n.c+'">'+esc(n.i)+'</div><div>'+n.html+'<span>'+esc(n.when)+(n.read?"":" · New")+'</span></div></div>';
+  }).join(""):'<p style="color:var(--muted);font-size:14px">No notifications yet. Post, join a group or send a message.</p>';
+}
+$("#bellBtn").addEventListener("click",function(e){
+  e.stopPropagation();
+  var box=$("#notif"),opening=!box.classList.contains("open");
+  box.classList.toggle("open",opening);
+  if(opening&&me()){ db.notifs.forEach(function(n){if(n.uid===me().id)n.read=true}); save(); setTimeout(renderNotifs,600); }
+});
+document.addEventListener("click",function(e){if(!e.target.closest("#notif"))$("#notif").classList.remove("open")});
 
-var posts=[
- {id:1,name:"Sofia Okafor",ini:"SO",cls:"av-b",meta:"Computer Science · 24 min ago",cat:"Study",
-  text:"Library level 3 is finally quiet again. Our algorithms revision group meets there at 6pm — past papers, whiteboard, and I am bringing snacks. Who is in?",
-  visual:{cls:"v1",k:"Study session",t:"Algorithms revision, tonight 6pm",s:"Main Library · Level 3 · Bring past papers"},
-  likes:128,liked:false,saved:false,
-  comments:[{n:"James Kim",i:"JK",c:"av-c",t:"Count me in. I will bring the 2024 paper."},{n:"Priya Rao",i:"PR",c:"av-d",t:"Saving us a table near the window!"}]},
- {id:2,name:"Campus Events",ini:"CE",cls:"av-d",meta:"Official society page · 1 hr ago",cat:"Event",
-  text:"Freshers Fair is back this Saturday. 120+ societies, free tote bags for the first 500 students, and the food trucks return to the main quad.",
-  visual:{cls:"v2",k:"Saturday · Main Quad",t:"Freshers Fair 2026",s:"10am–4pm · 120+ societies · Free entry"},
-  likes:842,liked:false,saved:true,
-  comments:[{n:"Maya Lee",i:"ML",c:"av-f",t:"The robotics society demo last year was unreal."}]},
- {id:3,name:"Daniel Adeyemi",ini:"DA",cls:"av-e",meta:"Engineering · 2 hrs ago",cat:"Housing",
-  text:"One room free in our 4-bed flat from January — 8 minutes from campus, big kitchen, £520/month bills included. Friendly house, quiet on weeknights. Message me for photos.",
-  visual:null,likes:64,liked:false,saved:false,
-  comments:[{n:"Alex Morgan",i:"AM",c:"av-a",t:"Is parking included? Asking for my bike."}]},
- {id:4,name:"Priya Rao",ini:"PR",cls:"av-d",meta:"Data Science · 4 hrs ago",cat:"Study",
-  text:"Made a shared notes doc for the statistics midterm — formulas, worked examples and the mistakes everyone keeps making. Link in the CS Study Circle group. Add your own notes!",
-  visual:{cls:"v3",k:"Shared notes",t:"Statistics midterm, made simple",s:"Formulas · Worked examples · Common traps"},
-  likes:231,liked:true,saved:false,comments:[]},
- {id:5,name:"Maya Lee",ini:"ML",cls:"av-f",meta:"Design Society · 6 hrs ago",cat:"Event",
-  text:"Portfolio night next Thursday: bring one project, get honest feedback from final-years and two guest designers from local studios. Pizza provided, egos optional.",
-  visual:{cls:"v4",k:"Next Thursday · Studio B",t:"Design Portfolio Night",s:"6:30pm · Guest reviewers · Pizza included"},
-  likes:197,liked:false,saved:false,
-  comments:[{n:"Sofia Okafor",i:"SO",c:"av-b",t:"Bringing my app redesign — be kind!"}]},
- {id:6,name:"James Kim",ini:"JK",cls:"av-c",meta:"Computer Science · Yesterday",cat:"General",
-  text:"Lost & found win: whoever left the blue umbrella in Lecture Hall 2, it is now at the front desk with your name on it. Campus looking out for campus.",
-  visual:null,likes:356,liked:false,saved:false,comments:[]}
-];
+/* ================= Stories / me / profile ================= */
+function renderMe(){
+  var u=me(); if(!u)return;
+  var ini=initials(u.name);
+  [["#topAvatar"],["#meAvatar"],["#composerAvatar"],["#profileAvatar"]].forEach(function(a){
+    var el=$(a[0]); el.textContent=ini; el.className="avatar "+u.cls;
+  });
+  $("#meName").textContent=u.name; $("#meCourse").textContent=u.course;
+  $("#profileName").textContent=u.name;
+  $("#profileBio").textContent=(u.bio||"")+"  ·  "+u.course;
+  $("#profileEmail").textContent=u.email;
+  $("#profileEmail").style.fontSize="12px";
+  $("#profileSkills").innerHTML=(u.skills||[]).map(function(s){return "<span>"+esc(s)+"</span>"}).join("");
+  var following=(db.following[u.id]||[]).length;
+  var joined=db.groups.filter(function(g){return g.joinedBy.indexOf(u.id)>-1}).length;
+  var mine=db.posts.filter(function(p){return p.authorId===u.id}).length;
+  $("#meFriends").textContent=following; $("#profileFriends").textContent=following;
+  $("#meGroups").textContent=joined; $("#profileGroups").textContent=joined;
+  $("#mePosts").textContent=mine; $("#myPostCount").textContent=mine;
+  var stories=[{n:"You",i:ini,c:u.cls}].concat(db.people.slice(0,5).map(function(p){
+    return {n:p.n.split(" ")[0],i:p.i,c:p.c};
+  }));
+  $("#stories").innerHTML=stories.map(function(s){
+    return '<button class="story" data-story="'+esc(s.n)+'"><span class="ring"><span class="avatar '+s.c+'">'+esc(s.i)+'</span></span>'+esc(s.n)+'</button>';
+  }).join("");
+  $$("[data-story]").forEach(function(b){b.addEventListener("click",function(){
+    toast(b.getAttribute("data-story")+"'s story — tap a person in People to connect or message them");
+  })});
+}
+/* Edit profile */
+$("#editProfileBtn").addEventListener("click",function(){
+  var u=me(); if(!u)return;
+  $("#epName").value=u.name; $("#epCourse").value=u.course;
+  $("#epBio").value=u.bio||""; $("#epSkills").value=(u.skills||[]).join(", ");
+  $("#editModal").classList.add("show");
+});
+$("#editCancel").addEventListener("click",function(){$("#editModal").classList.remove("show")});
+$("#editProfileForm").addEventListener("submit",function(e){
+  e.preventDefault(); var u=me(); if(!u)return;
+  u.name=$("#epName").value.trim(); u.course=$("#epCourse").value.trim();
+  u.bio=$("#epBio").value.trim();
+  u.skills=$("#epSkills").value.split(",").map(function(s){return s.trim()}).filter(Boolean).slice(0,8);
+  save(); $("#editModal").classList.remove("show"); renderAll();
+  toast("Profile saved — it will still be here after refresh.");
+});
 
-var people=[
- {n:"Sofia Okafor",i:"SO",c:"av-b",r:"Computer Science · Year 2",bio:"Algorithms, hackathons and very strong coffee.",skills:["Python","Hackathons","Chess"]},
- {n:"James Kim",i:"JK",c:"av-c",r:"Computer Science · Year 3",bio:"Final-year mentor. Happy to review CVs and code.",skills:["React","Mentoring","Football"]},
- {n:"Priya Rao",i:"PR",c:"av-d",r:"Data Science · Year 2",bio:"Turning messy data into clear stories.",skills:["Statistics","SQL","Photography"]},
- {n:"Daniel Adeyemi",i:"DA",c:"av-e",r:"Engineering · Year 1",bio:"Robotics society. Building a line-following robot.",skills:["Robotics","CAD","Basketball"]},
- {n:"Maya Lee",i:"ML",c:"av-f",r:"Graphic Design · Year 2",bio:"Brand design and poster obsessive.",skills:["Branding","Illustration","Film"]},
- {n:"Liam Carter",i:"LC",c:"av-g",r:"Business · Year 3",bio:"Running the student startup society this year.",skills:["Marketing","Startups","Tennis"]}
-];
-
-var groups=[
- {n:"CS Study Circle",cls:"v3",d:"Weekly revision sessions, shared notes and past-paper marathons for every CS module.",m:"3,248 members",joined:true},
- {n:"Freshers 2026",cls:"v2",d:"Meet your year group before term starts — flatmates, course mates and first-week plans.",m:"5,910 members",joined:false},
- {n:"Campus Housing & Flats",cls:"v1",d:"Rooms, flatshares and sublets near campus. Verified student listings only.",m:"8,104 members",joined:false},
- {n:"Design Society",cls:"v4",d:"Portfolio nights, studio visits and a very active poster wall.",m:"1,472 members",joined:false},
- {n:"Football Sundays",cls:"v1",d:"Casual 7-a-side every Sunday on the north pitch. All levels welcome.",m:"986 members",joined:true},
- {n:"Hackathon Team Finder",cls:"v3",d:"Find teammates, share ideas and prep for the spring hackathon.",m:"2,305 members",joined:false}
-];
-
-var events=[
- {d:"14",m:"Sat",t:"Freshers Fair",s:"Main Quad · 10am"},
- {d:"19",m:"Thu",t:"Design Portfolio Night",s:"Studio B · 6:30pm"},
- {d:"22",m:"Sun",t:"Football Sundays: cup round",s:"North Pitch · 11am"},
- {d:"27",m:"Fri",t:"Careers & Internships Fair",s:"Great Hall · 9am"}
-];
-
-/* ---------- Feed rendering ---------- */
+/* ================= Feed: posts, likes, comments, save, edit ================= */
 var activeFilter="All",query="";
+function authorOf(p){
+  if(p.authorId){var u=db.users.filter(function(x){return x.id===p.authorId})[0];
+    if(u)return {name:u.name,ini:initials(u.name),cls:u.cls,meta:u.course+" · "+p.meta};}
+  return {name:p.name,ini:p.ini,cls:p.cls,meta:p.meta};
+}
 function postHTML(p){
+  var u=me(),a=authorOf(p),mine=u&&p.authorId===u.id;
+  var liked=u&&p.likedBy.indexOf(u.id)>-1, saved=u&&p.savedBy.indexOf(u.id)>-1;
   var visual=p.visual?'<div class="post-visual '+p.visual.cls+'"><small>'+esc(p.visual.k)+'</small><b>'+esc(p.visual.t)+'</b><span>'+esc(p.visual.s)+'</span></div>':"";
   var comments=p.comments.map(function(c){
-    return '<div class="comment"><div class="avatar '+c.c+'">'+c.i+'</div><div><b>'+esc(c.n)+'</b> '+esc(c.t)+'</div></div>';
+    var cu=c.uid?db.users.filter(function(x){return x.id===c.uid})[0]:null;
+    var cn=cu?cu.name:c.n, ci=cu?initials(cu.name):c.i, cc=cu?cu.cls:c.c;
+    return '<div class="comment"><div class="avatar '+cc+'">'+esc(ci)+'</div><div><b>'+esc(cn)+'</b> '+esc(c.t)+'</div></div>';
   }).join("");
   return '<article class="card post" data-post="'+p.id+'">'
-    +'<div class="post-head"><div class="avatar '+p.cls+'">'+p.ini+'</div><div><h3>'+esc(p.name)+'</h3><p>'+esc(p.meta)+'</p></div>'
-    +'<span class="tag">'+esc(p.cat)+'</span></div>'
-    +'<p class="post-text">'+esc(p.text)+'</p>'+visual
+    +'<div class="post-head"><div class="avatar '+a.cls+'">'+esc(a.ini)+'</div><div><h3>'+esc(a.name)+'</h3><p>'+esc(a.meta)+'</p></div>'
+    +'<span class="tag">'+esc(p.cat)+'</span>'
+    +(mine?'<span class="mini-actions"><button data-edit-post="'+p.id+'">Edit</button><button data-del-post="'+p.id+'">Delete</button></span>':"")
+    +'</div><p class="post-text">'+esc(p.text)+'</p>'+visual
     +'<div class="post-actions">'
-    +'<button class="act like'+(p.liked?" liked":"")+'" data-like="'+p.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.5C7 16.5 3 13.3 3 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 3.3c0 4-4 7.2-9 11.2Z"/></svg><span>'+p.likes+'</span></button>'
+    +'<button class="act like'+(liked?" liked":"")+'" data-like="'+p.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.5C7 16.5 3 13.3 3 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 3.3c0 4-4 7.2-9 11.2Z"/></svg><span>'+p.likes+'</span></button>'
     +'<button class="act" data-comments="'+p.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg>'+p.comments.length+(p.comments.length===1?' comment':' comments')+'</button>'
-    +'<button class="act save'+(p.saved?" saved":"")+'" data-save="'+p.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3h12v18l-6-4.5L6 21Z"/></svg>'+(p.saved?"Saved":"Save")+'</button>'
+    +'<button class="act save'+(saved?" saved":"")+'" data-save="'+p.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3h12v18l-6-4.5L6 21Z"/></svg>'+(saved?"Saved":"Save")+'</button>'
     +'<button class="act" data-share="'+p.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/></svg>Share</button>'
-    +'</div>'
-    +'<div class="comments" id="comments-'+p.id+'">'+comments
+    +'</div><div class="comments" id="comments-'+p.id+'">'+comments
     +'<form class="comment-form" data-comment-form="'+p.id+'"><input placeholder="Write a comment…" aria-label="Write a comment"><button type="submit">Reply</button></form>'
     +'</div></article>';
 }
+function findPost(id){return db.posts.filter(function(p){return p.id===id})[0]}
 function visiblePosts(){
-  return posts.filter(function(p){
-    if(activeFilter==="Saved"&&!p.saved)return false;
+  var u=me();
+  return db.posts.filter(function(p){
+    if(activeFilter==="Saved"&&!(u&&p.savedBy.indexOf(u.id)>-1))return false;
     if(activeFilter!=="All"&&activeFilter!=="Saved"&&p.cat!==activeFilter)return false;
-    if(query&&(p.name+" "+p.text+" "+p.cat).toLowerCase().indexOf(query)===-1)return false;
+    if(query&&(authorOf(p).name+" "+p.text+" "+p.cat).toLowerCase().indexOf(query)===-1)return false;
     return true;
   });
 }
@@ -547,41 +799,80 @@ function renderFeed(){
   $("#feed").innerHTML=list.length?list.map(postHTML).join("")
     :'<div class="card empty"><b>Nothing here yet</b>Try another tab, clear your search, or write the first post above.</div>';
   bindPostActions($("#feed"));
-  var mine=posts.filter(function(p){return p.mine});
+  var u=me(),mine=u?db.posts.filter(function(p){return p.authorId===u.id}):[];
   $("#myPosts").innerHTML=mine.length?mine.map(postHTML).join("")
-    :'<div class="card empty"><b>No posts from you yet</b>Write one from the feed and it will appear here.</div>';
+    :'<div class="card empty"><b>No posts from you yet</b>Write one from the feed and it will appear here — saved after refresh.</div>';
   bindPostActions($("#myPosts"));
 }
 function bindPostActions(root){
   $$("[data-like]",root).forEach(function(b){b.addEventListener("click",function(){
-    var p=findPost(b.getAttribute("data-like"));p.liked=!p.liked;p.likes+=p.liked?1:-1;renderFeed();
+    var u=me(),p=findPost(b.getAttribute("data-like")); if(!u||!p)return;
+    var i=p.likedBy.indexOf(u.id);
+    if(i>-1){p.likedBy.splice(i,1);p.likes=Math.max(0,p.likes-1)}
+    else{p.likedBy.push(u.id);p.likes++}
+    save(); renderFeed();
   })});
   $$("[data-save]",root).forEach(function(b){b.addEventListener("click",function(){
-    var p=findPost(b.getAttribute("data-save"));p.saved=!p.saved;renderFeed();toast(p.saved?"Saved to your list":"Removed from saved");
+    var u=me(),p=findPost(b.getAttribute("data-save")); if(!u||!p)return;
+    var i=p.savedBy.indexOf(u.id);
+    if(i>-1)p.savedBy.splice(i,1); else p.savedBy.push(u.id);
+    save(); renderFeed(); toast(i>-1?"Removed from saved":"Saved — find it under the Saved tab");
   })});
-  $$("[data-share]",root).forEach(function(b){b.addEventListener("click",function(){toast("Share sheet opens here in the full app")})});
+  $$("[data-share]",root).forEach(function(b){b.addEventListener("click",function(){
+    var p=findPost(b.getAttribute("data-share"));
+    var text=p?authorOf(p).name+": "+p.text:"UniConnect";
+    if(navigator.share)navigator.share({title:"UniConnect",text:text}).catch(function(){});
+    else if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){toast("Post copied — paste it anywhere to share")});
+    else toast("Copy this post from the feed to share it");
+  })});
   $$("[data-comments]",root).forEach(function(b){b.addEventListener("click",function(){
     var box=document.getElementById("comments-"+b.getAttribute("data-comments"));
     if(box){box.classList.toggle("open");var inp=box.querySelector("input");if(box.classList.contains("open")&&inp)inp.focus()}
   })});
   $$("[data-comment-form]",root).forEach(function(f){f.addEventListener("submit",function(e){
-    e.preventDefault();var inp=f.querySelector("input"),v=inp.value.trim();if(!v)return;
+    e.preventDefault();var u=me(),inp=f.querySelector("input"),v=inp.value.trim();if(!u||!v)return;
     var p=findPost(f.getAttribute("data-comment-form"));
-    p.comments.push({n:"Alex Morgan",i:"AM",c:"av-a",t:v});
-    renderFeed();
+    p.comments.push({uid:u.id,n:u.name,i:initials(u.name),c:u.cls,t:v});
+    save(); renderFeed();
     var box=document.getElementById("comments-"+p.id);if(box)box.classList.add("open");
-    toast("Comment posted");
+    toast("Comment posted and saved");
+    if(p.authorId!==u.id)setTimeout(function(){
+      p.comments.push({uid:null,n:authorOf(p).name,i:authorOf(p).ini,c:authorOf(p).cls,t:"Thanks for joining in, "+u.name.split(" ")[0]+"!"});
+      save(); renderFeed();
+      var b2=document.getElementById("comments-"+p.id);if(b2)b2.classList.add("open");
+      notify("<b>"+esc(authorOf(p).name)+"</b> replied to your comment.","💬","av-c");
+    },1600);
+  })});
+  $$("[data-edit-post]",root).forEach(function(b){b.addEventListener("click",function(){
+    var p=findPost(b.getAttribute("data-edit-post")); if(!p)return;
+    editingPostId=p.id; $("#editPostText").value=p.text;
+    $("#editPostModal").classList.add("show");
+  })});
+  $$("[data-del-post]",root).forEach(function(b){b.addEventListener("click",function(){
+    var id=b.getAttribute("data-del-post");
+    db.posts=db.posts.filter(function(p){return p.id!==id});
+    save(); renderAll(); toast("Post deleted");
   })});
 }
-function findPost(id){return posts.filter(function(p){return String(p.id)===String(id)})[0]}
-
+var editingPostId=null;
+$("#editPostCancel").addEventListener("click",function(){$("#editPostModal").classList.remove("show")});
+$("#editPostForm").addEventListener("submit",function(e){
+  e.preventDefault(); var p=findPost(editingPostId); if(!p)return;
+  p.text=$("#editPostText").value.trim(); p.meta="Edited · Just now";
+  save(); $("#editPostModal").classList.remove("show"); renderFeed(); toast("Post updated and saved");
+});
 $$("#feedTabs button").forEach(function(b){b.addEventListener("click",function(){
   $$("#feedTabs button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
   activeFilter=b.getAttribute("data-filter");renderFeed();
 })});
-$("#search").addEventListener("input",function(e){query=e.target.value.trim().toLowerCase();go("feed");renderFeed()});
+/* Search filters posts, people and groups together */
+$("#search").addEventListener("input",function(e){
+  query=e.target.value.trim().toLowerCase();
+  renderFeed(); renderPeople(); renderGroups();
+  if(query)toast("Searching campus for “"+e.target.value.trim()+"” — check Feed, People and Groups");
+});
 
-/* ---------- Composer ---------- */
+/* Composer */
 var composerCat="General";
 $$("#composerCats .chip").forEach(function(ch){ch.addEventListener("click",function(){
   $$("#composerCats .chip").forEach(function(x){x.classList.remove("on")});ch.classList.add("on");
@@ -589,105 +880,159 @@ $$("#composerCats .chip").forEach(function(ch){ch.addEventListener("click",funct
 })});
 $("#composerText").addEventListener("input",function(e){$("#postBtn").disabled=!e.target.value.trim()});
 $("#composer").addEventListener("submit",function(e){
-  e.preventDefault();
-  var text=$("#composerText").value.trim();if(!text)return;
-  posts.unshift({id:Date.now(),name:"Alex Morgan",ini:"AM",cls:"av-a",meta:"Computer Science · Just now",
-    cat:composerCat,text:text,visual:null,likes:0,liked:false,saved:false,comments:[],mine:true});
-  $("#composerText").value="";$("#postBtn").disabled=true;
-  activeFilter="All";$$("#feedTabs button").forEach(function(x,i){x.classList.toggle("on",i===0)});
-  renderFeed();toast("Your post is live on the campus feed");
-  var c=$("#myPostCount");c.textContent=parseInt(c.textContent,10)+1;
+  e.preventDefault(); var u=me(); if(!u)return;
+  var text=$("#composerText").value.trim(); if(!text)return;
+  var post={id:uid("p"),authorId:u.id,name:u.name,ini:initials(u.name),cls:u.cls,
+    meta:"Just now",cat:composerCat,text:text,visual:null,likes:0,likedBy:[],savedBy:[],comments:[]};
+  db.posts.unshift(post); save();
+  $("#composerText").value=""; $("#postBtn").disabled=true;
+  activeFilter="All"; query=""; $("#search").value="";
+  $$("#feedTabs button").forEach(function(x,i){x.classList.toggle("on",i===0)});
+  renderAll(); toast("Your post is live — and saved after refresh");
+  setTimeout(function(){
+    var fan=db.people[Math.floor(Math.random()*db.people.length)];
+    post.likes++; save(); renderFeed();
+    notify("<b>"+esc(fan.n)+"</b> liked your new post.","❤",fan.c);
+  },2200);
 });
 
-/* ---------- People & suggested ---------- */
-function followBtn(p){return '<button class="follow'+(p.following?" on":"")+'" data-follow="'+esc(p.n)+'">'+(p.following?"Following":"Connect")+'</button>'}
+/* ================= People: follow/connect + message ================= */
+function isFollowing(name){var u=me();return !!(u&&(db.following[u.id]||[]).indexOf(name)>-1)}
+function followBtn(p){var on=isFollowing(p.n);
+  return '<button class="follow'+(on?" on":"")+'" data-follow="'+esc(p.n)+'">'+(on?"Following ✓":"Connect")+'</button>'}
 function renderPeople(){
-  $("#people").innerHTML=people.map(function(p){
+  var list=db.people.filter(function(p){
+    return !query||(p.n+" "+p.r+" "+p.bio+" "+p.skills.join(" ")).toLowerCase().indexOf(query)>-1;
+  });
+  $("#people").innerHTML=list.length?list.map(function(p){
     return '<div class="card profile-card"><div class="avatar '+p.c+'">'+p.i+'</div><h3>'+esc(p.n)+'</h3><p><b>'+esc(p.r)+'</b><br>'+esc(p.bio)+'</p>'
-      +'<div class="skills">'+p.skills.map(function(s){return "<span>"+esc(s)+"</span>"}).join("")+'</div>'+followBtn(p)+'</div>';
-  }).join("");
-  $("#suggested").innerHTML=people.slice(0,3).map(function(p){
+      +'<div class="skills">'+p.skills.map(function(s){return "<span>"+esc(s)+"</span>"}).join("")+'</div>'
+      +'<div class="person-actions">'+followBtn(p)+'<button class="follow on" data-message="'+esc(p.n)+'">Message</button></div></div>';
+  }).join(""):'<div class="card empty"><b>No people match your search</b>Clear the search to see everyone on campus.</div>';
+  $("#suggested").innerHTML=db.people.slice(0,3).map(function(p){
     return '<div class="person"><div class="avatar '+p.c+'">'+p.i+'</div><div><h3>'+esc(p.n)+'</h3><p>'+esc(p.r)+'</p></div>'+followBtn(p)+'</div>';
   }).join("");
   $$("[data-follow]").forEach(function(b){b.addEventListener("click",function(){
-    var p=people.filter(function(x){return x.n===b.getAttribute("data-follow")})[0];
-    p.following=!p.following;renderPeople();
-    toast(p.following?"Connected with "+p.n:"Disconnected from "+p.n);
+    var u=me(),name=b.getAttribute("data-follow"); if(!u)return;
+    db.following[u.id]=db.following[u.id]||[];
+    var i=db.following[u.id].indexOf(name);
+    if(i>-1)db.following[u.id].splice(i,1); else db.following[u.id].push(name);
+    save(); renderPeople(); renderMe();
+    toast(i>-1?"Disconnected from "+name:"Connected with "+name+" — saved");
+    if(i===-1)setTimeout(function(){
+      var p=db.people.filter(function(x){return x.n===name})[0];
+      notify("<b>"+esc(name)+"</b> accepted your connection. Say hello in Messages!",p?p.i:"UC",p?p.c:"av-a");
+    },1800);
+  })});
+  $$("[data-message]").forEach(function(b){b.addEventListener("click",function(){
+    openChatWith(b.getAttribute("data-message"));
   })});
 }
 
-/* ---------- Groups ---------- */
+/* ================= Groups: join/leave + create ================= */
 function renderGroups(){
-  $("#groups").innerHTML=groups.map(function(g,idx){
+  var u=me();
+  var list=db.groups.filter(function(g){
+    return !query||(g.n+" "+g.d+" "+g.cat).toLowerCase().indexOf(query)>-1;
+  });
+  $("#groups").innerHTML=list.length?list.map(function(g){
+    var joined=u&&g.joinedBy.indexOf(u.id)>-1;
     return '<div class="card group-card"><div class="group-cover '+g.cls+'"><b>'+esc(g.n)+'</b></div><div class="group-body"><p>'+esc(g.d)+'</p>'
-      +'<div class="group-meta"><span class="stack"><span class="avatar av-b">SO</span><span class="avatar av-c">JK</span><span class="avatar av-d">PR</span></span>'+esc(g.m)
-      +'<button class="btn '+(g.joined?"ghost":"lime")+' join" data-join="'+idx+'">'+(g.joined?"Joined":"Join group")+'</button></div></div></div>';
-  }).join("");
+      +'<div class="group-meta"><span class="stack"><span class="avatar av-b">SO</span><span class="avatar av-c">JK</span><span class="avatar av-d">PR</span></span>'
+      +g.members.toLocaleString()+' members · '+esc(g.cat||"General")
+      +'<button class="btn '+(joined?"ghost":"lime")+' join" data-join="'+g.id+'">'+(joined?"Joined ✓":"Join group")+'</button></div></div></div>';
+  }).join(""):'<div class="card empty"><b>No groups match your search</b>Create the first one above.</div>';
   $$("[data-join]").forEach(function(b){b.addEventListener("click",function(){
-    var g=groups[+b.getAttribute("data-join")];g.joined=!g.joined;renderGroups();
-    toast(g.joined?"Welcome to "+g.n:"You left "+g.n);
+    var u2=me(),g=db.groups.filter(function(x){return x.id===b.getAttribute("data-join")})[0];
+    if(!u2||!g)return;
+    var i=g.joinedBy.indexOf(u2.id);
+    if(i>-1){g.joinedBy.splice(i,1);g.members=Math.max(0,g.members-1)}
+    else{g.joinedBy.push(u2.id);g.members++}
+    save(); renderGroups(); renderMe();
+    toast(i>-1?"You left "+g.n:"Welcome to "+g.n+" — saved");
+    if(i===-1)notify("You joined <b>"+esc(g.n)+"</b>. Introduce yourself to the group!","👥","av-c");
   })});
 }
+$("#createGroupForm").addEventListener("submit",function(e){
+  e.preventDefault(); var u=me(); if(!u)return;
+  var name=$("#groupName").value.trim(),desc=$("#groupDesc").value.trim(),cat=$("#groupCat").value;
+  if(db.groups.some(function(g){return g.n.toLowerCase()===name.toLowerCase()}))
+    return toast("A group with that name already exists");
+  var covers=["v1","v2","v3","v4"];
+  db.groups.unshift({id:uid("g"),n:name,cls:covers[db.groups.length%4],cat:cat,d:desc,members:1,joinedBy:[u.id]});
+  save(); e.target.reset(); query=""; $("#search").value="";
+  renderGroups(); renderMe();
+  toast("Group “"+name+"” created — you are its first member");
+  notify("Your group <b>"+esc(name)+"</b> is live. Invite classmates from People!","🎉","av-d");
+});
 
-/* ---------- Events ---------- */
+/* ================= Events (seeded campus data) ================= */
+var events=[
+ {d:"14",m:"Sat",t:"Freshers Fair",s:"Main Quad · 10am"},
+ {d:"19",m:"Thu",t:"Design Portfolio Night",s:"Studio B · 6:30pm"},
+ {d:"22",m:"Sun",t:"Football Sundays: cup round",s:"North Pitch · 11am"},
+ {d:"27",m:"Fri",t:"Careers & Internships Fair",s:"Great Hall · 9am"}
+];
 $("#events").innerHTML=events.map(function(e){
   return '<div class="event"><div class="datebox"><div><b>'+e.d+'</b><span>'+e.m+'</span></div></div><div><h3>'+esc(e.t)+'</h3><p>'+esc(e.s)+'</p></div></div>';
 }).join("");
 
-/* ---------- Chat ---------- */
-var convos=[
- {n:"Sofia Okafor",i:"SO",c:"av-b",when:"2m",online:true,msgs:[
-   {from:"them",t:"Hey! Are you coming to the algorithms session tonight?",when:"6:02 PM"},
-   {from:"me",t:"Yes — bringing my laptop and the past papers.",when:"6:04 PM"},
-   {from:"them",t:"Perfect. I saved us the table by the window.",when:"6:05 PM"}]},
- {n:"CS Study Circle",i:"CS",c:"av-c",when:"1h",online:true,msgs:[
-   {from:"them",t:"James: notes doc updated with week 9 examples",when:"5:10 PM"},
-   {from:"them",t:"Priya: thank you! The graphs section finally makes sense",when:"5:14 PM"}]},
- {n:"Daniel Adeyemi",i:"DA",c:"av-e",when:"3h",online:false,msgs:[
-   {from:"them",t:"Sent you the flat photos — kitchen is bigger than it looks.",when:"3:22 PM"},
-   {from:"me",t:"Looks great. Can I view it Saturday morning?",when:"3:30 PM"}]},
- {n:"Maya Lee",i:"ML",c:"av-f",when:"Tue",online:false,msgs:[
-   {from:"them",t:"Your portfolio piece would be perfect for Thursday night.",when:"Tue"}]}
-];
-var activeConvo=0;
+/* ================= Chat: send, saved, auto-reply ================= */
+var activeConvoId=db.convos.length?db.convos[0].id:null;
+function activeConvo(){return db.convos.filter(function(c){return c.id===activeConvoId})[0]||db.convos[0]}
+function openChatWith(name){
+  var c=db.convos.filter(function(x){return x.n===name})[0];
+  if(!c){
+    var p=db.people.filter(function(x){return x.n===name})[0];
+    c={id:uid("c"),n:name,i:p?p.i:initials(name),c:p?p.c:"av-a",when:"Now",online:true,
+       msgs:[{from:"them",t:"Hi! Thanks for connecting on UniConnect.",when:"Now"}]};
+    db.convos.unshift(c); save();
+  }
+  activeConvoId=c.id; renderConvos(); renderThread(); go("chat");
+  $("#chatShell").classList.add("open-thread");
+}
 function renderConvos(){
-  $("#convos").innerHTML=convos.map(function(c,idx){
-    var last=c.msgs[c.msgs.length-1];
-    return '<button class="convo'+(idx===activeConvo?" on":"")+'" data-convo="'+idx+'"><span class="avatar '+c.c+'">'+c.i+'</span>'
+  $("#convos").innerHTML=db.convos.map(function(c){
+    var last=c.msgs[c.msgs.length-1]||{t:""};
+    return '<button class="convo'+(c.id===activeConvoId?" on":"")+'" data-convo="'+c.id+'"><span class="avatar '+c.c+'">'+esc(c.i)+'</span>'
       +'<span><h3>'+esc(c.n)+'</h3><p>'+esc(last.t)+'</p></span>'
-      +(c.online?'<span class="dot" title="Active now"></span>':"")+'<span class="when">'+c.when+'</span></button>';
+      +(c.online?'<span class="dot" title="Active now"></span>':"")+'<span class="when">'+esc(c.when)+'</span></button>';
   }).join("");
   $$("[data-convo]").forEach(function(b){b.addEventListener("click",function(){
-    activeConvo=+b.getAttribute("data-convo");renderConvos();renderThread();
+    activeConvoId=b.getAttribute("data-convo"); renderConvos(); renderThread();
     $("#chatShell").classList.add("open-thread");
   })});
 }
 function renderThread(){
-  var c=convos[activeConvo];
+  var c=activeConvo(); if(!c)return;
   $("#threadName").textContent=c.n;
-  var av=$("#threadAvatar");av.textContent=c.i;av.className="avatar "+c.c;
+  var av=$("#threadAvatar"); av.textContent=c.i; av.className="avatar "+c.c;
   $("#messages").innerHTML=c.msgs.map(function(m){
     return '<div class="bubble'+(m.from==="me"?" mine":"")+'">'+esc(m.t)+'<small>'+esc(m.when)+'</small></div>';
   }).join("");
-  var box=$("#messages");box.scrollTop=box.scrollHeight;
+  var box=$("#messages"); box.scrollTop=box.scrollHeight;
 }
 $("#chatBack").addEventListener("click",function(){$("#chatShell").classList.remove("open-thread")});
-var replies=["Sounds good — see you there!","Nice one, thanks for letting me know.","Haha, exactly. Let us sort it after lectures.","Perfect, I will bring the notes."];
-var replyIdx=0;
+var replies=["Sounds good — see you there!","Nice one, thanks for letting me know.","Haha, exactly. Let us sort it after lectures.","Perfect, I will bring the notes.","Great idea. Are you free tomorrow after class?"];
 $("#chatForm").addEventListener("submit",function(e){
   e.preventDefault();
-  var inp=$("#chatInput"),v=inp.value.trim();if(!v)return;
-  var c=convos[activeConvo];
-  c.msgs.push({from:"me",t:v,when:"Now"});c.when="Now";inp.value="";
-  renderConvos();renderThread();
+  var inp=$("#chatInput"),v=inp.value.trim(),c=activeConvo();
+  if(!v||!c)return;
+  c.msgs.push({from:"me",t:v,when:"Now"}); c.when="Now"; inp.value="";
+  save(); renderConvos(); renderThread();
   setTimeout(function(){
-    c.msgs.push({from:"them",t:replies[replyIdx++%replies.length],when:"Now"});
-    renderConvos();renderThread();
-  },1100);
+    c.msgs.push({from:"them",t:replies[Math.floor(Math.random()*replies.length)],when:"Now"});
+    c.when="Now"; save(); renderConvos(); renderThread();
+    notify("<b>"+esc(c.n)+"</b> replied to your message.",c.i,c.c);
+  },1200);
 });
 
-/* ---------- Init ---------- */
-renderFeed();renderPeople();renderGroups();renderConvos();renderThread();
+/* ================= Init ================= */
+function renderAll(){ renderMe(); renderFeed(); renderPeople(); renderGroups(); renderConvos(); renderThread(); renderNotifs(); }
+renderAll();
+if(me()){ $("#auth").classList.remove("show"); }
+else{ setAuthMode("login"); $("#auth").classList.add("show"); }
+
 </script>
 </body>
 </html>
