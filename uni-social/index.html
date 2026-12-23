@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>UniConnect — Campus, connected</title>
+<meta name="description" content="UniConnect — a social home for university students: feed, study groups, events, housing and chat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef0ff; --bg2:#e3e7ff; --card:#ffffff; --card2:#f6f7ff; --ink:#14142b; --muted:#62637d;
+  --line:#e2e4f5; --brand:#5b3df5; --brand2:#8b2fe0; --accent:#b8e62e; --accent-ink:#243300;
+  --pink:#ff4d7e; --teal:#00b8a9; --amber:#ff9f1c; --shadow:0 10px 34px rgba(45,35,120,.10);
+  --radius:20px;
+}
+[data-theme="dark"]{
+  --bg:#0c0c1a; --bg2:#121228; --card:#17172e; --card2:#1e1e3a; --ink:#f2f2ff; --muted:#a6a7c4;
+  --line:#2a2a4d; --shadow:0 10px 34px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:
+  radial-gradient(900px 480px at 85% -120px,rgba(139,47,224,.22),transparent 60%),
+  radial-gradient(800px 460px at -10% 0,rgba(0,184,169,.18),transparent 55%),var(--bg);
+  color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:38px}
+a{color:var(--brand)}
+h1,h2,h3{font-family:Sora,sans-serif;margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+
+/* ---------- Top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+  background:color-mix(in srgb,var(--card) 82%,transparent);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:14px;padding:10px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-height:40px}
+.logo-mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff;font-family:Sora;font-weight:800;font-size:15px;
+  background:linear-gradient(135deg,var(--brand),var(--brand2) 60%,var(--pink));box-shadow:0 8px 20px rgba(91,61,245,.4)}
+.logo b{font-family:Sora;font-size:20px;letter-spacing:-.02em}
+.logo b span{color:var(--brand)}
+.logo small{display:block;font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.search{flex:1;max-width:430px;margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--card2);
+  border:1px solid var(--line);border-radius:999px;padding:0 14px}
+.search input{flex:1;border:0;background:none;outline:none;min-height:40px;font-size:14px;min-width:0}
+.icon-btn{position:relative;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);
+  display:grid;place-items:center;flex:none}
+.icon-btn svg{width:19px;height:19px}
+.badge{position:absolute;top:-3px;right:-3px;background:var(--pink);color:#fff;font-size:10px;font-weight:800;
+  min-width:17px;height:17px;border-radius:99px;display:grid;place-items:center;padding:0 4px}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;flex:none;border:2px solid var(--card)}
+.av-a{background:linear-gradient(135deg,#5b3df5,#00b8a9)} .av-b{background:linear-gradient(135deg,#ff4d7e,#ff9f1c)}
+.av-c{background:linear-gradient(135deg,#00b8a9,#5b3df5)} .av-d{background:linear-gradient(135deg,#8b2fe0,#ff4d7e)}
+.av-e{background:linear-gradient(135deg,#ff9f1c,#ff4d7e)} .av-f{background:linear-gradient(135deg,#2e9bff,#8b2fe0)}
+.av-g{background:linear-gradient(135deg,#12b76a,#00b8a9)} .av-h{background:linear-gradient(135deg,#f04438,#8b2fe0)}
+
+/* ---------- Layout ---------- */
+.layout{display:grid;grid-template-columns:232px minmax(0,1fr) 318px;gap:20px;padding:20px 0 90px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.side{position:sticky;top:84px;display:grid;gap:16px}
+.nav{padding:10px;display:grid;gap:4px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;
+  padding:11px 13px;border-radius:14px;font-weight:700;font-size:15px;color:var(--muted)}
+.nav button svg{width:20px;height:20px;flex:none}
+.nav button:hover{background:var(--card2);color:var(--ink)}
+.nav button.active{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 8px 18px rgba(91,61,245,.35)}
+.nav .count{margin-left:auto;background:var(--pink);color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px}
+.me-card{padding:18px;text-align:center;overflow:hidden;position:relative}
+.me-card::before{content:"";position:absolute;inset:0 0 auto;height:64px;background:linear-gradient(120deg,var(--brand),var(--pink))}
+.me-card .avatar{width:66px;height:66px;font-size:22px;margin:18px auto 8px;position:relative;border-width:3px}
+.me-card h3{font-size:17px}.me-card p{margin:3px 0 12px;color:var(--muted);font-size:13px}
+.me-stats{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding-top:12px}
+.me-stats b{display:block;font-family:Sora;font-size:16px}.me-stats span{font-size:11px;color:var(--muted);font-weight:700}
+.note{padding:15px 17px;font-size:12.5px;line-height:1.55;color:var(--muted);background:linear-gradient(135deg,var(--card),var(--card2))}
+.note b{color:var(--ink)}
+
+/* ---------- Feed ---------- */
+.hero{border-radius:24px;padding:26px;color:#fff;position:relative;overflow:hidden;margin-bottom:16px;
+  background:linear-gradient(120deg,#3b1fd6,#8b2fe0 55%,#ff4d7e);box-shadow:0 18px 40px rgba(91,61,245,.35)}
+.hero::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-110px;top:-160px;
+  background:radial-gradient(circle,rgba(184,230,46,.55),transparent 65%)}
+.hero h1{font-size:clamp(26px,4.4vw,38px);line-height:1.08;letter-spacing:-.02em;max-width:15em;position:relative;z-index:1}
+.hero p{margin:10px 0 16px;opacity:.92;font-size:15px;max-width:34em;position:relative;z-index:1;line-height:1.55}
+.hero-chips{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.hero-chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700}
+.stories{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:16px}
+.story{border:0;background:none;padding:2px 0;text-align:center;font-size:11.5px;font-weight:700;color:var(--muted);min-height:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.story .ring{display:block;width:58px;height:58px;aspect-ratio:1;flex:none;border-radius:50%;padding:3px;background:conic-gradient(from 40deg,var(--brand),var(--pink),var(--amber),var(--brand))}
+.story .avatar{display:grid;width:100%;height:100%;aspect-ratio:1;border:3px solid var(--bg);font-size:16px}
+.composer{padding:16px;margin-bottom:16px}
+.composer-top{display:flex;gap:12px}
+.composer textarea{flex:1;border:1px solid var(--line);background:var(--card2);border-radius:16px;padding:13px 15px;
+  resize:vertical;min-height:52px;outline:none;font-size:15px;min-width:0}
+.composer textarea:focus{border-color:var(--brand)}
+.composer-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chip.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.btn{border:0;border-radius:999px;padding:11px 22px;font-weight:800;font-size:14px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;
+  box-shadow:0 8px 18px rgba(91,61,245,.35);margin-left:auto}
+.btn:active{transform:scale(.97)} .btn:disabled{opacity:.45;box-shadow:none}
+.btn.ghost{background:var(--card2);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.btn.lime{background:var(--accent);color:var(--accent-ink);box-shadow:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 17px;font-weight:800;font-size:13.5px;color:var(--muted)}
+.tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.post{padding:18px;margin-bottom:16px;animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.post-head{display:flex;gap:12px;align-items:center}
+.post-head .avatar{width:46px;height:46px}
+.post-head h3{font-size:15px}
+.post-head p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+.tag{margin-left:auto;font-size:11px;font-weight:800;padding:5px 11px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--brand);white-space:nowrap}
+.post-text{font-size:15px;line-height:1.6;margin:13px 0 0}
+.post-visual{margin-top:14px;border-radius:16px;padding:22px;color:#fff;position:relative;overflow:hidden;min-height:132px;display:flex;flex-direction:column;justify-content:flex-end}
+.post-visual::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-80px;top:-120px;background:rgba(255,255,255,.18)}
+.post-visual small{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:11px;opacity:.9;position:relative}
+.post-visual b{font-family:Sora;font-size:clamp(20px,3.4vw,27px);line-height:1.15;max-width:16em;position:relative;margin-top:4px}
+.post-visual span{font-size:13px;opacity:.92;position:relative;margin-top:5px}
+.v1{background:linear-gradient(120deg,#0f766e,#00b8a9 55%,#2e9bff)} .v2{background:linear-gradient(120deg,#b42318,#ff4d7e 60%,#ff9f1c)}
+.v3{background:linear-gradient(120deg,#3b1fd6,#8b2fe0 60%,#2e9bff)} .v4{background:linear-gradient(120deg,#7a2e0e,#ff9f1c 60%,#b8e62e)}
+.post-actions{display:flex;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.act{display:inline-flex;align-items:center;gap:7px;border:0;background:none;border-radius:999px;padding:9px 13px;font-weight:700;font-size:13.5px;color:var(--muted)}
+.act svg{width:18px;height:18px}
+.act:hover{background:var(--card2);color:var(--ink)}
+.act.liked{color:var(--pink)} .act.liked svg{fill:var(--pink)}
+.act.saved{color:var(--brand)} .act.saved svg{fill:var(--brand)}
+.comments{display:none;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.comments.open{display:block}
+.comment{display:flex;gap:10px;margin-bottom:11px}
+.comment .avatar{width:34px;height:34px;font-size:12px}
+.comment div{background:var(--card2);border-radius:14px;padding:9px 13px;font-size:13.5px;line-height:1.45}
+.comment b{font-size:13px}
+.comment-form{display:flex;gap:9px;margin-top:4px}
+.comment-form input{flex:1;border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:0 16px;min-height:42px;outline:none;min-width:0}
+.comment-form button{border:0;border-radius:999px;padding:0 18px;font-weight:800;background:var(--ink);color:var(--card)}
+.empty{padding:36px 20px;text-align:center;color:var(--muted)}
+.empty b{color:var(--ink);font-family:Sora;display:block;font-size:17px;margin-bottom:6px}
+
+/* ---------- Right rail ---------- */
+.rail{position:sticky;top:84px;display:grid;gap:16px}
+.rail-card{padding:18px}
+.rail-card h2{font-size:16px;margin-bottom:13px}
+.person{display:flex;align-items:center;gap:11px;padding:8px 0}
+.person .avatar{width:42px;height:42px}
+.person h3{font-size:14px}.person p{margin:1px 0 0;color:var(--muted);font-size:12px}
+.follow{margin-left:auto;border:0;border-radius:999px;padding:8px 15px;font-size:12.5px;font-weight:800;background:var(--brand);color:#fff;min-height:36px;flex:none}
+.follow.on{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+.event{display:flex;gap:13px;padding:9px 0;align-items:center}
+.datebox{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--pink));color:#fff;
+  display:grid;place-items:center;text-align:center;flex:none;line-height:1.05}
+.datebox b{font-family:Sora;font-size:17px;display:block}.datebox span{font-size:10px;font-weight:800;text-transform:uppercase}
+.event h3{font-size:14px}.event p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.trend{display:flex;justify-content:space-between;gap:10px;padding:8px 0;font-size:13.5px}
+.trend b{color:var(--brand)} .trend span{color:var(--muted);font-size:12px;white-space:nowrap}
+
+/* ---------- Views: groups / people / chat / profile ---------- */
+.view{display:none}.view.on{display:block}
+.view-head{margin:4px 0 16px}
+.view-head h1{font-size:clamp(24px,4vw,32px);letter-spacing:-.02em}
+.view-head p{color:var(--muted);margin:6px 0 0;font-size:14.5px;line-height:1.55}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.group-card{overflow:hidden}
+.group-cover{height:104px;position:relative;padding:16px;color:#fff;display:flex;align-items:flex-end}
+.group-cover b{font-family:Sora;font-size:19px;position:relative;z-index:1;line-height:1.2}
+.group-cover::after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-60px;top:-100px;background:rgba(255,255,255,.2)}
+.group-body{padding:16px}
+.group-body p{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.55;min-height:42px}
+.group-meta{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);font-weight:700}
+.stack{display:flex}.stack .avatar{width:28px;height:28px;font-size:10px;margin-left:-8px;border-width:2px}
+.stack .avatar:first-child{margin-left:0}
+.join{margin-left:auto}
+.profile-card{padding:20px;text-align:center}
+.profile-card .avatar{width:70px;height:70px;font-size:23px;margin:0 auto 10px}
+.profile-card h3{font-size:16px}.profile-card p{color:var(--muted);font-size:13px;margin:4px 0 12px;line-height:1.5}
+.skills{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.skills span{background:var(--card2);border:1px solid var(--line);font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px}
+.chat-shell{display:grid;grid-template-columns:290px minmax(0,1fr);overflow:hidden;min-height:560px}
+.chat-list{border-right:1px solid var(--line);padding:12px}
+.chat-list h2{font-size:16px;padding:6px 8px 12px}
+.convo{display:flex;gap:11px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:11px 10px;border-radius:15px}
+.convo:hover,.convo.on{background:var(--card2)}
+.convo .avatar{width:44px;height:44px}
+.convo h3{font-size:14px}.convo p{margin:2px 0 0;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.convo .when{margin-left:auto;font-size:11px;color:var(--muted);font-weight:700;flex:none}
+.dot{width:9px;height:9px;border-radius:50%;background:#12b76a;flex:none}
+.thread{display:flex;flex-direction:column;min-width:0}
+.thread-head{display:flex;align-items:center;gap:11px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.thread-head .avatar{width:42px;height:42px}
+.thread-head h3{font-size:15px}.thread-head p{margin:1px 0 0;color:#12b76a;font-size:12px;font-weight:700}
+.back-btn{display:none}
+.messages{flex:1;padding:18px;display:flex;flex-direction:column;gap:9px;overflow-y:auto;max-height:430px;background:var(--card2)}
+.bubble{max-width:76%;padding:11px 15px;border-radius:19px;font-size:14px;line-height:1.5;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+.bubble.mine{align-self:flex-end;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:0;border-bottom-left-radius:19px;border-bottom-right-radius:6px}
+.bubble small{display:block;opacity:.65;font-size:10.5px;margin-top:4px;font-weight:700}
+.chat-form{display:flex;gap:9px;padding:13px;border-top:1px solid var(--line)}
+.chat-form input{flex:1;border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:0 17px;min-height:44px;outline:none;min-width:0}
+.chat-form button{border:0;border-radius:999px;padding:0 20px;font-weight:800;background:var(--brand);color:#fff}
+.profile-hero{overflow:hidden;margin-bottom:16px}
+.profile-cover{height:150px;background:linear-gradient(120deg,#3b1fd6,#8b2fe0 50%,#ff4d7e);position:relative}
+.profile-cover::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;right:-70px;top:-170px;background:radial-gradient(circle,rgba(184,230,46,.6),transparent 65%)}
+.profile-main{padding:0 22px 22px;text-align:left}
+.profile-main .avatar{width:92px;height:92px;font-size:30px;margin-top:-46px;position:relative;border-width:4px}
+.profile-main h1{font-size:24px;margin-top:10px}
+.profile-main p{color:var(--muted);line-height:1.6;font-size:14.5px;max-width:36em}
+.profile-stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:14px}
+.profile-stats b{font-family:Sora;font-size:18px;display:block}
+.profile-stats span{font-size:12px;color:var(--muted);font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);
+  background:var(--ink);color:var(--card);padding:13px 20px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;
+  transition:.3s;z-index:90;box-shadow:0 16px 36px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.notif{position:fixed;top:70px;right:max(16px,calc(50vw - 624px));width:min(350px,92vw);z-index:80;padding:16px;display:none}
+.notif.open{display:block}
+.notif h2{font-size:16px;margin-bottom:10px}
+.notif-item{display:flex;gap:11px;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.45}
+.notif-item .avatar{width:38px;height:38px;font-size:12px}
+.notif-item span{color:var(--muted);display:block;font-size:12px}
+
+/* ---------- Bottom nav (mobile) ---------- */
+.bottom-nav{display:none}
+@media(max-width:1080px){.layout{grid-template-columns:210px minmax(0,1fr)}.rail{display:none}}
+@media(max-width:760px){
+  .layout{grid-template-columns:minmax(0,1fr);padding-top:14px}
+  .side{display:none}
+  .search{display:none}
+  .logo{margin-right:auto}
+  .stories{grid-template-columns:repeat(4,1fr)}
+  .story:nth-child(n+5){display:none}
+  .grid2{grid-template-columns:1fr}
+  .chat-shell{grid-template-columns:1fr;min-height:0}
+  .chat-list{border-right:0}
+  .thread{display:none}
+  .chat-shell.open-thread .chat-list{display:none}
+  .chat-shell.open-thread .thread{display:flex}
+  .back-btn{display:grid}
+  .messages{max-height:52vh}
+  .bottom-nav{display:flex;position:fixed;left:12px;right:12px;z-index:60;gap:4px;padding:8px;
+    bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(16px);
+    border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 40px rgba(20,15,70,.25)}
+  .bottom-nav button{flex:1;border:0;background:none;border-radius:15px;padding:8px 2px;font-size:10.5px;font-weight:800;color:var(--muted);
+    display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px}
+  .bottom-nav button svg{width:21px;height:21px}
+  .bottom-nav button.active{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}
+  .hero{padding:21px}.post{padding:16px}
+  .tag{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="#" onclick="return go('feed')">
+    <span class="logo-mark">UC</span>
+    <span><b>Uni<span>Connect</span></b><small>Campus social</small></span>
+  </a>
+  <label class="search">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="search" type="search" placeholder="Search posts, people, groups…" aria-label="Search">
+  </label>
+  <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Dark / light">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+  </button>
+  <button class="icon-btn" id="bellBtn" aria-label="Notifications">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+    <span class="badge" id="bellBadge">3</span>
+  </button>
+  <div class="avatar av-a" title="Alex Morgan">AM</div>
+</div></header>
+
+<div class="card notif" id="notif" role="dialog" aria-label="Notifications">
+  <h2>Notifications</h2>
+  <div class="notif-item"><div class="avatar av-b">SO</div><div><b>Sofia</b> liked your post about the library study session.<span>12 min ago</span></div></div>
+  <div class="notif-item"><div class="avatar av-c">JK</div><div><b>James</b> invited you to <b>CS Study Circle</b>.<span>1 hr ago</span></div></div>
+  <div class="notif-item"><div class="avatar av-d">PR</div><div><b>Priya</b> commented: “Count me in for Saturday!”<span>3 hrs ago</span></div></div>
+</div>
+
+<div class="wrap layout">
+
+  <!-- Left -->
+  <aside class="side">
+    <nav class="card nav" aria-label="Main">
+      <button data-nav="feed" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3Z"/></svg>Feed</button>
+      <button data-nav="groups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 5.2a3.5 3.5 0 0 1 0 5.9M17.8 15.3c2 .6 3.3 2.1 3.8 4.7"/></svg>Groups</button>
+      <button data-nav="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c.9-4 4-6 8-6s7.1 2 8 6"/></svg>People</button>
+      <button data-nav="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg>Messages<span class="count">2</span></button>
+      <button data-nav="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="11" r="3"/><path d="M6.5 18c1-2.4 3-3.5 5.5-3.5S16.5 15.6 17.5 18"/></svg>My profile</button>
+    </nav>
+    <div class="card me-card">
+      <div class="avatar av-a">AM</div>
+      <h3>Alex Morgan</h3><p>BSc Computer Science · Year 2</p>
+      <div class="me-stats">
+        <div><b>248</b><span>Friends</span></div>
+        <div><b>12</b><span>Groups</span></div>
+        <div><b>36</b><span>Posts</span></div>
+      </div>
+    </div>
+    <div class="card note"><b>Preview build.</b> “UniConnect” is a placeholder name — it can be renamed and recoloured to match your university, society or brand.</div>
+  </aside>
+
+  <!-- Centre -->
+  <main>
+    <!-- FEED -->
+    <section class="view on" id="view-feed">
+      <div class="hero">
+        <h1>Your whole campus, in one place.</h1>
+        <p>Find study partners, join societies, grab event tickets, sort housing and chat with classmates — built for student life.</p>
+        <div class="hero-chips"><span>Study groups</span><span>Events</span><span>Housing</span><span>Societies</span><span>Lost &amp; found</span></div>
+      </div>
+
+      <div class="stories" id="stories"></div>
+
+      <form class="card composer" id="composer">
+        <div class="composer-top">
+          <div class="avatar av-a">AM</div>
+          <textarea id="composerText" placeholder="Share something with your campus, Alex…" aria-label="Write a post"></textarea>
+        </div>
+        <div class="composer-row" id="composerCats">
+          <button type="button" class="chip on" data-cat="General">General</button>
+          <button type="button" class="chip" data-cat="Study">Study</button>
+          <button type="button" class="chip" data-cat="Event">Event</button>
+          <button type="button" class="chip" data-cat="Housing">Housing</button>
+          <button type="button" class="chip" data-cat="Lost & Found">Lost &amp; Found</button>
+          <button class="btn" id="postBtn" type="submit" disabled>Post</button>
+        </div>
+      </form>
+
+      <div class="tabs" id="feedTabs">
+        <button class="on" data-filter="All">For you</button>
+        <button data-filter="Study">Study</button>
+        <button data-filter="Event">Events</button>
+        <button data-filter="Housing">Housing</button>
+        <button data-filter="Saved">Saved</button>
+      </div>
+
+      <div id="feed"></div>
+    </section>
+
+    <!-- GROUPS -->
+    <section class="view" id="view-groups">
+      <div class="view-head"><h1>Groups &amp; societies</h1><p>Study circles, sports teams, societies and course chats. Tap Join — you can leave any time.</p></div>
+      <div class="grid2" id="groups"></div>
+    </section>
+
+    <!-- PEOPLE -->
+    <section class="view" id="view-people">
+      <div class="view-head"><h1>People to connect with</h1><p>Students on your course and around campus who share your interests.</p></div>
+      <div class="grid2" id="people"></div>
+    </section>
+
+    <!-- CHAT -->
+    <section class="view" id="view-chat">
+      <div class="view-head"><h1>Messages</h1><p>Chat with classmates and group members. Try sending a message below.</p></div>
+      <div class="card chat-shell" id="chatShell">
+        <div class="chat-list"><h2>Conversations</h2><div id="convos"></div></div>
+        <div class="thread">
+          <div class="thread-head">
+            <button class="icon-btn back-btn" id="chatBack" aria-label="Back to conversations">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m14 6-6 6 6 6"/></svg>
+            </button>
+            <div class="avatar av-b" id="threadAvatar">SO</div>
+            <div><h3 id="threadName">Sofia Okafor</h3><p>Active now</p></div>
+          </div>
+          <div class="messages" id="messages"></div>
+          <form class="chat-form" id="chatForm">
+            <input id="chatInput" placeholder="Write a message…" autocomplete="off" aria-label="Write a message">
+            <button type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="view" id="view-profile">
+      <div class="card profile-hero">
+        <div class="profile-cover"></div>
+        <div class="profile-main">
+          <div class="avatar av-a">AM</div>
+          <h1>Alex Morgan</h1>
+          <p>BSc Computer Science, Year 2 · Web dev society · Football on Sundays · Looking for a summer internship and a quiet flat near campus for next year.</p>
+          <div class="skills"><span>JavaScript</span><span>Python</span><span>UI design</span><span>Football</span><span>Photography</span></div>
+          <div class="profile-stats">
+            <div><b>248</b><span>Friends</span></div>
+            <div><b>12</b><span>Groups</span></div>
+            <div><b id="myPostCount">36</b><span>Posts</span></div>
+            <div><b>1.2k</b><span>Followers</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="view-head"><h1 style="font-size:20px">Your recent posts</h1></div>
+      <div id="myPosts"></div>
+    </section>
+  </main>
+
+  <!-- Right -->
+  <aside class="rail">
+    <div class="card rail-card"><h2>Upcoming on campus</h2><div id="events"></div></div>
+    <div class="card rail-card"><h2>People you may know</h2><div id="suggested"></div></div>
+    <div class="card rail-card"><h2>Trending</h2>
+      <div class="trend"><b>#ExamSeason</b><span>2.4k posts</span></div>
+      <div class="trend"><b>#FreshersFair</b><span>1.8k posts</span></div>
+      <div class="trend"><b>#LibraryNights</b><span>964 posts</span></div>
+      <div class="trend"><b>#Hackathon26</b><span>731 posts</span></div>
+      <div class="trend"><b>#FlatHunting</b><span>512 posts</span></div>
+    </div>
+  </aside>
+</div>
+
+<nav class="bottom-nav" aria-label="Mobile">
+  <button data-nav="feed" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3Z"/></svg>Feed</button>
+  <button data-nav="groups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 5.2a3.5 3.5 0 0 1 0 5.9M17.8 15.3c2 .6 3.3 2.1 3.8 4.7"/></svg>Groups</button>
+  <button data-nav="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c.9-4 4-6 8-6s7.1 2 8 6"/></svg>People</button>
+  <button data-nav="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg>Chat</button>
+  <button data-nav="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="11" r="3"/><path d="M6.5 18c1-2.4 3-3.5 5.5-3.5S16.5 15.6 17.5 18"/></svg>Profile</button>
+</nav>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var toastTimer;
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
+
+/* ---------- Theme ---------- */
+if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark");
+$("#themeBtn").addEventListener("click",function(){
+  var d=document.documentElement.getAttribute("data-theme")==="dark";
+  document.documentElement.setAttribute("data-theme",d?"light":"dark");
+  toast(d?"Light mode on":"Dark mode on");
+});
+
+/* ---------- Notifications ---------- */
+$("#bellBtn").addEventListener("click",function(e){e.stopPropagation();$("#notif").classList.toggle("open");$("#bellBadge").style.display="none"});
+document.addEventListener("click",function(e){if(!e.target.closest("#notif"))$("#notif").classList.remove("open")});
+
+/* ---------- Navigation ---------- */
+function go(view){
+  $$(".view").forEach(function(v){v.classList.toggle("on",v.id==="view-"+view)});
+  $$("[data-nav]").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-nav")===view)});
+  window.scrollTo({top:0,behavior:"smooth"});
+  return false;
+}
+$$("[data-nav]").forEach(function(b){b.addEventListener("click",function(){go(b.getAttribute("data-nav"))})});
+
+/* ---------- Data ---------- */
+var stories=[
+  {n:"You",i:"AM",c:"av-a"},{n:"Sofia",i:"SO",c:"av-b"},{n:"James",i:"JK",c:"av-c"},
+  {n:"Priya",i:"PR",c:"av-d"},{n:"Daniel",i:"DA",c:"av-e"},{n:"Maya",i:"ML",c:"av-f"}
+];
+$("#stories").innerHTML=stories.map(function(s){
+  return '<button class="story" data-story="'+s.n+'"><span class="ring"><span class="avatar '+s.c+'">'+s.i+'</span></span>'+s.n+'</button>';
+}).join("");
+$$("[data-story]").forEach(function(b){b.addEventListener("click",function(){toast(b.getAttribute("data-story")+"'s story — photos & videos open here in the full app")})});
+
+var posts=[
+ {id:1,name:"Sofia Okafor",ini:"SO",cls:"av-b",meta:"Computer Science · 24 min ago",cat:"Study",
+  text:"Library level 3 is finally quiet again. Our algorithms revision group meets there at 6pm — past papers, whiteboard, and I am bringing snacks. Who is in?",
+  visual:{cls:"v1",k:"Study session",t:"Algorithms revision, tonight 6pm",s:"Main Library · Level 3 · Bring past papers"},
+  likes:128,liked:false,saved:false,
+  comments:[{n:"James Kim",i:"JK",c:"av-c",t:"Count me in. I will bring the 2024 paper."},{n:"Priya Rao",i:"PR",c:"av-d",t:"Saving us a table near the window!"}]},
+ {id:2,name:"Campus Events",ini:"CE",cls:"av-d",meta:"Official society page · 1 hr ago",cat:"Event",
+  text:"Freshers Fair is back this Saturday. 120+ societies, free tote bags for the first 500 students, and the food trucks return to the main quad.",
+  visual:{cls:"v2",k:"Saturday · Main Quad",t:"Freshers Fair 2026",s:"10am–4pm · 120+ societies · Free entry"},
+  likes:842,liked:false,saved:true,
+  comments:[{n:"Maya Lee",i:"ML",c:"av-f",t:"The robotics society demo last year was unreal."}]},
+ {id:3,name:"Daniel Adeyemi",ini:"DA",cls:"av-e",meta:"Engineering · 2 hrs ago",cat:"Housing",
+  text:"One room free in our 4-bed flat from January — 8 minutes from campus, big kitchen, £520/month bills included. Friendly house, quiet on weeknights. Message me for photos.",
+  visual:null,likes:64,liked:false,saved:false,
+  comments:[{n:"Alex Morgan",i:"AM",c:"av-a",t:"Is parking included? Asking for my bike."}]},
+ {id:4,name:"Priya Rao",ini:"PR",cls:"av-d",meta:"Data Science · 4 hrs ago",cat:"Study",
+  text:"Made a shared notes doc for the statistics midterm — formulas, worked examples and the mistakes everyone keeps making. Link in the CS Study Circle group. Add your own notes!",
+  visual:{cls:"v3",k:"Shared notes",t:"Statistics midterm, made simple",s:"Formulas · Worked examples · Common traps"},
+  likes:231,liked:true,saved:false,comments:[]},
+ {id:5,name:"Maya Lee",ini:"ML",cls:"av-f",meta:"Design Society · 6 hrs ago",cat:"Event",
+  text:"Portfolio night next Thursday: bring one project, get honest feedback from final-years and two guest designers from local studios. Pizza provided, egos optional.",
+  visual:{cls:"v4",k:"Next Thursday · Studio B",t:"Design Portfolio Night",s:"6:30pm · Guest reviewers · Pizza included"},
+  likes:197,liked:false,saved:false,
+  comments:[{n:"Sofia Okafor",i:"SO",c:"av-b",t:"Bringing my app redesign — be kind!"}]},
+ {id:6,name:"James Kim",ini:"JK",cls:"av-c",meta:"Computer Science · Yesterday",cat:"General",
+  text:"Lost & found win: whoever left the blue umbrella in Lecture Hall 2, it is now at the front desk with your name on it. Campus looking out for campus.",
+  visual:null,likes:356,liked:false,saved:false,comments:[]}
+];
+
+var people=[
+ {n:"Sofia Okafor",i:"SO",c:"av-b",r:"Computer Science · Year 2",bio:"Algorithms, hackathons and very strong coffee.",skills:["Python","Hackathons","Chess"]},
+ {n:"James Kim",i:"JK",c:"av-c",r:"Computer Science · Year 3",bio:"Final-year mentor. Happy to review CVs and code.",skills:["React","Mentoring","Football"]},
+ {n:"Priya Rao",i:"PR",c:"av-d",r:"Data Science · Year 2",bio:"Turning messy data into clear stories.",skills:["Statistics","SQL","Photography"]},
+ {n:"Daniel Adeyemi",i:"DA",c:"av-e",r:"Engineering · Year 1",bio:"Robotics society. Building a line-following robot.",skills:["Robotics","CAD","Basketball"]},
+ {n:"Maya Lee",i:"ML",c:"av-f",r:"Graphic Design · Year 2",bio:"Brand design and poster obsessive.",skills:["Branding","Illustration","Film"]},
+ {n:"Liam Carter",i:"LC",c:"av-g",r:"Business · Year 3",bio:"Running the student startup society this year.",skills:["Marketing","Startups","Tennis"]}
+];
+
+var groups=[
+ {n:"CS Study Circle",cls:"v3",d:"Weekly revision sessions, shared notes and past-paper marathons for every CS module.",m:"3,248 members",joined:true},
+ {n:"Freshers 2026",cls:"v2",d:"Meet your year group before term starts — flatmates, course mates and first-week plans.",m:"5,910 members",joined:false},
+ {n:"Campus Housing & Flats",cls:"v1",d:"Rooms, flatshares and sublets near campus. Verified student listings only.",m:"8,104 members",joined:false},
+ {n:"Design Society",cls:"v4",d:"Portfolio nights, studio visits and a very active poster wall.",m:"1,472 members",joined:false},
+ {n:"Football Sundays",cls:"v1",d:"Casual 7-a-side every Sunday on the north pitch. All levels welcome.",m:"986 members",joined:true},
+ {n:"Hackathon Team Finder",cls:"v3",d:"Find teammates, share ideas and prep for the spring hackathon.",m:"2,305 members",joined:false}
+];
+
+var events=[
+ {d:"14",m:"Sat",t:"Freshers Fair",s:"Main Quad · 10am"},
+ {d:"19",m:"Thu",t:"Design Portfolio Night",s:"Studio B · 6:30pm"},
+ {d:"22",m:"Sun",t:"Football Sundays: cup round",s:"North Pitch · 11am"},
+ {d:"27",m:"Fri",t:"Careers & Internships Fair",s:"Great Hall · 9am"}
+];
+
+/* ---------- Feed rendering ---------- */
+var activeFilter="All",query="";
+function postHTML(p){
+  var visual=p.visual?'<div class="post-visual '+p.visual.cls+'"><small>'+esc(p.visual.k)+'</small><b>'+esc(p.visual.t)+'</b><span>'+esc(p.visual.s)+'</span></div>':"";
+  var comments=p.comments.map(function(c){
+    return '<div class="comment"><div class="avatar '+c.c+'">'+c.i+'</div><div><b>'+esc(c.n)+'</b> '+esc(c.t)+'</div></div>';
+  }).join("");
+  return '<article class="card post" data-post="'+p.id+'">'
+    +'<div class="post-head"><div class="avatar '+p.cls+'">'+p.ini+'</div><div><h3>'+esc(p.name)+'</h3><p>'+esc(p.meta)+'</p></div>'
+    +'<span class="tag">'+esc(p.cat)+'</span></div>'
+    +'<p class="post-text">'+esc(p.text)+'</p>'+visual
+    +'<div class="post-actions">'
+    +'<button class="act like'+(p.liked?" liked":"")+'" data-like="'+p.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.5C7 16.5 3 13.3 3 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 3.3c0 4-4 7.2-9 11.2Z"/></svg><span>'+p.likes+'</span></button>'
+    +'<button class="act" data-comments="'+p.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg>'+p.comments.length+(p.comments.length===1?' comment':' comments')+'</button>'
+    +'<button class="act save'+(p.saved?" saved":"")+'" data-save="'+p.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3h12v18l-6-4.5L6 21Z"/></svg>'+(p.saved?"Saved":"Save")+'</button>'
+    +'<button class="act" data-share="'+p.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/></svg>Share</button>'
+    +'</div>'
+    +'<div class="comments" id="comments-'+p.id+'">'+comments
+    +'<form class="comment-form" data-comment-form="'+p.id+'"><input placeholder="Write a comment…" aria-label="Write a comment"><button type="submit">Reply</button></form>'
+    +'</div></article>';
+}
+function visiblePosts(){
+  return posts.filter(function(p){
+    if(activeFilter==="Saved"&&!p.saved)return false;
+    if(activeFilter!=="All"&&activeFilter!=="Saved"&&p.cat!==activeFilter)return false;
+    if(query&&(p.name+" "+p.text+" "+p.cat).toLowerCase().indexOf(query)===-1)return false;
+    return true;
+  });
+}
+function renderFeed(){
+  var list=visiblePosts();
+  $("#feed").innerHTML=list.length?list.map(postHTML).join("")
+    :'<div class="card empty"><b>Nothing here yet</b>Try another tab, clear your search, or write the first post above.</div>';
+  bindPostActions($("#feed"));
+  var mine=posts.filter(function(p){return p.mine});
+  $("#myPosts").innerHTML=mine.length?mine.map(postHTML).join("")
+    :'<div class="card empty"><b>No posts from you yet</b>Write one from the feed and it will appear here.</div>';
+  bindPostActions($("#myPosts"));
+}
+function bindPostActions(root){
+  $$("[data-like]",root).forEach(function(b){b.addEventListener("click",function(){
+    var p=findPost(b.getAttribute("data-like"));p.liked=!p.liked;p.likes+=p.liked?1:-1;renderFeed();
+  })});
+  $$("[data-save]",root).forEach(function(b){b.addEventListener("click",function(){
+    var p=findPost(b.getAttribute("data-save"));p.saved=!p.saved;renderFeed();toast(p.saved?"Saved to your list":"Removed from saved");
+  })});
+  $$("[data-share]",root).forEach(function(b){b.addEventListener("click",function(){toast("Share sheet opens here in the full app")})});
+  $$("[data-comments]",root).forEach(function(b){b.addEventListener("click",function(){
+    var box=document.getElementById("comments-"+b.getAttribute("data-comments"));
+    if(box){box.classList.toggle("open");var inp=box.querySelector("input");if(box.classList.contains("open")&&inp)inp.focus()}
+  })});
+  $$("[data-comment-form]",root).forEach(function(f){f.addEventListener("submit",function(e){
+    e.preventDefault();var inp=f.querySelector("input"),v=inp.value.trim();if(!v)return;
+    var p=findPost(f.getAttribute("data-comment-form"));
+    p.comments.push({n:"Alex Morgan",i:"AM",c:"av-a",t:v});
+    renderFeed();
+    var box=document.getElementById("comments-"+p.id);if(box)box.classList.add("open");
+    toast("Comment posted");
+  })});
+}
+function findPost(id){return posts.filter(function(p){return String(p.id)===String(id)})[0]}
+
+$$("#feedTabs button").forEach(function(b){b.addEventListener("click",function(){
+  $$("#feedTabs button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+  activeFilter=b.getAttribute("data-filter");renderFeed();
+})});
+$("#search").addEventListener("input",function(e){query=e.target.value.trim().toLowerCase();go("feed");renderFeed()});
+
+/* ---------- Composer ---------- */
+var composerCat="General";
+$$("#composerCats .chip").forEach(function(ch){ch.addEventListener("click",function(){
+  $$("#composerCats .chip").forEach(function(x){x.classList.remove("on")});ch.classList.add("on");
+  composerCat=ch.getAttribute("data-cat");
+})});
+$("#composerText").addEventListener("input",function(e){$("#postBtn").disabled=!e.target.value.trim()});
+$("#composer").addEventListener("submit",function(e){
+  e.preventDefault();
+  var text=$("#composerText").value.trim();if(!text)return;
+  posts.unshift({id:Date.now(),name:"Alex Morgan",ini:"AM",cls:"av-a",meta:"Computer Science · Just now",
+    cat:composerCat,text:text,visual:null,likes:0,liked:false,saved:false,comments:[],mine:true});
+  $("#composerText").value="";$("#postBtn").disabled=true;
+  activeFilter="All";$$("#feedTabs button").forEach(function(x,i){x.classList.toggle("on",i===0)});
+  renderFeed();toast("Your post is live on the campus feed");
+  var c=$("#myPostCount");c.textContent=parseInt(c.textContent,10)+1;
+});
+
+/* ---------- People & suggested ---------- */
+function followBtn(p){return '<button class="follow'+(p.following?" on":"")+'" data-follow="'+esc(p.n)+'">'+(p.following?"Following":"Connect")+'</button>'}
+function renderPeople(){
+  $("#people").innerHTML=people.map(function(p){
+    return '<div class="card profile-card"><div class="avatar '+p.c+'">'+p.i+'</div><h3>'+esc(p.n)+'</h3><p><b>'+esc(p.r)+'</b><br>'+esc(p.bio)+'</p>'
+      +'<div class="skills">'+p.skills.map(function(s){return "<span>"+esc(s)+"</span>"}).join("")+'</div>'+followBtn(p)+'</div>';
+  }).join("");
+  $("#suggested").innerHTML=people.slice(0,3).map(function(p){
+    return '<div class="person"><div class="avatar '+p.c+'">'+p.i+'</div><div><h3>'+esc(p.n)+'</h3><p>'+esc(p.r)+'</p></div>'+followBtn(p)+'</div>';
+  }).join("");
+  $$("[data-follow]").forEach(function(b){b.addEventListener("click",function(){
+    var p=people.filter(function(x){return x.n===b.getAttribute("data-follow")})[0];
+    p.following=!p.following;renderPeople();
+    toast(p.following?"Connected with "+p.n:"Disconnected from "+p.n);
+  })});
+}
+
+/* ---------- Groups ---------- */
+function renderGroups(){
+  $("#groups").innerHTML=groups.map(function(g,idx){
+    return '<div class="card group-card"><div class="group-cover '+g.cls+'"><b>'+esc(g.n)+'</b></div><div class="group-body"><p>'+esc(g.d)+'</p>'
+      +'<div class="group-meta"><span class="stack"><span class="avatar av-b">SO</span><span class="avatar av-c">JK</span><span class="avatar av-d">PR</span></span>'+esc(g.m)
+      +'<button class="btn '+(g.joined?"ghost":"lime")+' join" data-join="'+idx+'">'+(g.joined?"Joined":"Join group")+'</button></div></div></div>';
+  }).join("");
+  $$("[data-join]").forEach(function(b){b.addEventListener("click",function(){
+    var g=groups[+b.getAttribute("data-join")];g.joined=!g.joined;renderGroups();
+    toast(g.joined?"Welcome to "+g.n:"You left "+g.n);
+  })});
+}
+
+/* ---------- Events ---------- */
+$("#events").innerHTML=events.map(function(e){
+  return '<div class="event"><div class="datebox"><div><b>'+e.d+'</b><span>'+e.m+'</span></div></div><div><h3>'+esc(e.t)+'</h3><p>'+esc(e.s)+'</p></div></div>';
+}).join("");
+
+/* ---------- Chat ---------- */
+var convos=[
+ {n:"Sofia Okafor",i:"SO",c:"av-b",when:"2m",online:true,msgs:[
+   {from:"them",t:"Hey! Are you coming to the algorithms session tonight?",when:"6:02 PM"},
+   {from:"me",t:"Yes — bringing my laptop and the past papers.",when:"6:04 PM"},
+   {from:"them",t:"Perfect. I saved us the table by the window.",when:"6:05 PM"}]},
+ {n:"CS Study Circle",i:"CS",c:"av-c",when:"1h",online:true,msgs:[
+   {from:"them",t:"James: notes doc updated with week 9 examples",when:"5:10 PM"},
+   {from:"them",t:"Priya: thank you! The graphs section finally makes sense",when:"5:14 PM"}]},
+ {n:"Daniel Adeyemi",i:"DA",c:"av-e",when:"3h",online:false,msgs:[
+   {from:"them",t:"Sent you the flat photos — kitchen is bigger than it looks.",when:"3:22 PM"},
+   {from:"me",t:"Looks great. Can I view it Saturday morning?",when:"3:30 PM"}]},
+ {n:"Maya Lee",i:"ML",c:"av-f",when:"Tue",online:false,msgs:[
+   {from:"them",t:"Your portfolio piece would be perfect for Thursday night.",when:"Tue"}]}
+];
+var activeConvo=0;
+function renderConvos(){
+  $("#convos").innerHTML=convos.map(function(c,idx){
+    var last=c.msgs[c.msgs.length-1];
+    return '<button class="convo'+(idx===activeConvo?" on":"")+'" data-convo="'+idx+'"><span class="avatar '+c.c+'">'+c.i+'</span>'
+      +'<span><h3>'+esc(c.n)+'</h3><p>'+esc(last.t)+'</p></span>'
+      +(c.online?'<span class="dot" title="Active now"></span>':"")+'<span class="when">'+c.when+'</span></button>';
+  }).join("");
+  $$("[data-convo]").forEach(function(b){b.addEventListener("click",function(){
+    activeConvo=+b.getAttribute("data-convo");renderConvos();renderThread();
+    $("#chatShell").classList.add("open-thread");
+  })});
+}
+function renderThread(){
+  var c=convos[activeConvo];
+  $("#threadName").textContent=c.n;
+  var av=$("#threadAvatar");av.textContent=c.i;av.className="avatar "+c.c;
+  $("#messages").innerHTML=c.msgs.map(function(m){
+    return '<div class="bubble'+(m.from==="me"?" mine":"")+'">'+esc(m.t)+'<small>'+esc(m.when)+'</small></div>';
+  }).join("");
+  var box=$("#messages");box.scrollTop=box.scrollHeight;
+}
+$("#chatBack").addEventListener("click",function(){$("#chatShell").classList.remove("open-thread")});
+var replies=["Sounds good — see you there!","Nice one, thanks for letting me know.","Haha, exactly. Let us sort it after lectures.","Perfect, I will bring the notes."];
+var replyIdx=0;
+$("#chatForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var inp=$("#chatInput"),v=inp.value.trim();if(!v)return;
+  var c=convos[activeConvo];
+  c.msgs.push({from:"me",t:v,when:"Now"});c.when="Now";inp.value="";
+  renderConvos();renderThread();
+  setTimeout(function(){
+    c.msgs.push({from:"them",t:replies[replyIdx++%replies.length],when:"Now"});
+    renderConvos();renderThread();
+  },1100);
+});
+
+/* ---------- Init ---------- */
+renderFeed();renderPeople();renderGroups();renderConvos();renderThread();
+</script>
+</body>
+</html>
