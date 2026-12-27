@@ -1,46 +1,42 @@
-# PAHAR EXPRESS — Mountain Bus LIVE
+# PAHAR EXPRESS — Mountain Bus LIVE 3D (v2)
 
-Original self-contained HTML5 mountain bus game. One file, no external assets,
-no CDN, no ads, no login. Works offline, on GitHub Pages, or any static host:
-just serve / open `index.html`.
+Real 3D WebGL (Three.js) mountain bus game. Heavy coach bus manually driven up
+steep hairpin switchbacks — engine strain, rollback, cliff edges, chat-vote
+scenes, Roman-Bangla commentary captions. Built for YouTube live with Bangla
+commentary. No autodrive: steering is always manual.
 
-## Routes
-- 🌇 Sunset Hairpin — steep hairpins, sunset, medium
-- 🌧 Rain Cliff — wet slippery cliff road, hard
-- ❄ Snow Summit — snow + fog, steepest, expert
+v1 (2D pseudo-3D) was rejected by the user as cartoon; this v2 is a full 3D
+scene: procedural terrain with snow caps, ribbon road with guardrails, ~650
+instanced pines, rocks, lamps, chevron signs, detailed coach bus (clearcoat
+paint, tinted glass, route board, plate, mirrors, rotating/steering wheels,
+headlight spotlights, taillight glow, exhaust smoke), traffic, shadows, fog,
+sky shader, rain/snow particles.
 
-Reach the summit (lap end) for the finish banner, then endless continue.
+## Run / deploy
+- Single file: `index.html` (46 KB). Needs internet once for the Three.js CDN
+  (jsdelivr, three@0.160.0) — loading screen + error fallback included.
+- GitHub Pages: copy `index.html` into the site repo folder (e.g.
+  `pahar-express/index.html`) and push; or any static host. Opening the file
+  locally also works in a modern browser with internet for the CDN.
+- Not yet published — v1 is still live at debaray500.github.io/pahar-express/
 
-## Controls (manual driving only — no autodrive)
-- **W / ↑** accelerator. **Tap W** cycles cruise-throttle levels
-  (0 → 38% → 62% → 86% → 100% → 0) so key-tap-only drivers (AI) can drive.
-  Holding W also accelerates.
-- **S / ↓** brake (also cancels cruise; holding brake prevents rollback)
-- **A/D / ←/→** steering. Click/tap left or right side of screen to steer,
-  tap middle for cruise level.
-- **T** cruise level, **H** horn, **C** camera (chase/close/top),
-  **P/Esc** pause, **Enter** start.
-- Phone: on-screen steering + pedal buttons.
-- Top bar: scene select, LIVE badge toggle, camera, horn, mute, pause,
-  restart, fullscreen. Left panel: chat-vote scene buttons with vote counts.
+## Controls (manual only)
+- W / ↑ accelerator · S / ↓ brake (holds bus, cancels cruise)
+- A D / ← → steering · click/tap left or right side of screen to steer
+- Tap W repeatedly = cruise throttle levels 34% → 68% → 100% → off
+  (driver-set throttle for AI key-tap driving; steering stays manual)
+- H horn · C camera (chase/close/hood/top) · P pause
+- Phone: touch steering + pedal buttons
+- Chat-vote panel (right side): sunset / morning / rain / night / snow / sunrise
 
-## Features
-Pseudo-3D curves/hills/hairpins, cliff drops, guard posts, pines, rocks,
-signs, lamps, tunnels, bridges, parallax mountains; detailed coach bus
-(reflections, passengers, taillight glow, exhaust, body roll, strain shake,
-wheel-slip, rollback on steep grades); traffic to overtake with collision
-slowdown; off-road slowdown; 6 scenes (morning/sunset/rain/night/snow/
-sunrise) with wet-road reflection, rain/snow particles, stars, headlight
-beam; Roman-Bangla commentary captions reacting to climbs, cliffs,
-rollback, overtakes; synthesized WebAudio engine/wind/horn (starts on first
-interaction, no copyrighted audio); speed/gear/altitude/distance HUD;
-responsive 16:9, DPR capped at 1.5 for weak/no-GPU machines and phones.
+## Routes / scenes
+Menu routes: Sunset Hairpin, Rain Cliff (slippery), Snow Summit (slippery).
+Road: 2.14 km, 9 hairpin legs, max grade ~22%, summit finish + endless laps.
+Full-throttle summit ≈ 91 s in physics simulation; low cruise throttle on the
+steepest grade rolls back — that tension is intentional.
 
-## Deploy
-- GitHub Pages: push `index.html` to a repo, enable Pages. Done.
-- Any website: upload `index.html` as-is.
-- Offline/local: open the file in a browser.
-
-## Honest limits
-Stylized canvas art, not realistic 3D. Visual quality is for the player to
-judge; no 9/10 claim is made here.
+## Performance
+Instanced trees/rocks/posts/lamps, DPR capped 1.5, 1024 shadow map,
+auto quality drop (DPR 1 + shadows off) if fps < 27. Target: realme C53-class
+phone and weak desktop. No copyrighted assets; all geometry/audio procedural
+(WebAudio synthesized engine + horn).
